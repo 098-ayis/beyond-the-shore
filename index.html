@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Beyond the Shore</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{--ink:#2b1a0e;--pap:#f3e2b3;--wood:#6b4325;--acc:#e8765a;--teal:#2a7f8e;--page:#14324a;box-sizing:border-box}
+
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0c1e2e}}
+
+:root[data-theme="dark"]{--page:#0c1e2e}
+
+html{scroll-padding-top:64px;overflow-x:hidden;max-width:100%}
+
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#2a7f8e 0%,#226b7f 38%,#1b536c 70%,#14324a 100%) fixed;font:11px/1.7 "Press Start 2P","Courier New",monospace;color:#fff;overflow-x:hidden;max-width:100%;width:100%}
+
+canvas{image-rendering:pixelated;display:block;width:100%}
+
+nav{
+position:sticky;
+top:0;
+z-index:20;
+min-height:64px;
+background:var(--wood);
+box-shadow:0 .3em #3a2415;
+isolation:isolate;
+display:flex;
+align-items:center;
+gap:.35em;
+padding:.65em 1.1em;
+box-sizing:border-box;
+overflow-x:hidden;
+overflow-y:hidden;
+white-space:nowrap
+;max-width:100%;width:100%;}
+
+nav::-webkit-scrollbar{height:4px}
+
+nav a,nav button{flex:0 0 auto}
+
+nav a{color:#fff1b8;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:34px;padding:.55em .75em;font-size:.76em;line-height:1.2;box-sizing:border-box}
+
+nav a:hover{background:#57351f}
+nav a.on{background:#3a2415}
+nav a.sea-link{color:#fff}
+nav a.sea-link.on{background:var(--acc)}
+nav a:not(.logo),nav button{flex:0 0 auto}
+
+nav .logo{
+margin-right:auto;
+font-size:.88em;
+color:#fff1b8;
+padding-left:0;
+padding-right:1.2em;
+white-space:nowrap;
+flex-shrink:0
+}
+
+nav button{margin:0;min-height:34px;font-size:.7em;padding:.55em .9em;box-sizing:border-box}
+
+@media(max-width:900px){
+nav{overflow-x:auto}
+nav .logo{margin-right:auto;padding-right:.7em}
+}
+
+main{width:min(980px,96vw);margin:0 auto;padding:1em 0 3em;max-width:100%;box-sizing:border-box}
+
+h1{font-size:clamp(14px,3vw,26px);color:#fff1b8;text-shadow:.12em .12em #2b1a0e;font-weight:400;line-height:1.5}
+
+h2{font-size:1.15em;font-weight:400}h3{font-size:.9em;font-weight:400;color:var(--wood)}
+
+.px{background:var(--pap);color:var(--ink);box-shadow:0 0 0 .25em var(--wood),0 0 0 .5em var(--pap),0 0 0 .75em var(--wood);padding:1em 1.2em;margin:1.6em 0}
+
+.px p,.px li{font-family:Georgia,serif;font-size:1.45em;line-height:1.5;margin:.4em 0}
+
+button,.btn{font:inherit;font-size:.85em;color:var(--ink);background:#e8c26a;border:0;box-shadow:0 0 0 .2em var(--wood),inset 0 -.3em #c4964a;padding:.8em 1.1em;margin:.5em .4em;cursor:pointer;text-decoration:none;display:inline-block}
+
+button:hover:not(:disabled),.btn:hover,button:focus-visible,.btn:focus-visible{background:#ffd98a;outline:.2em solid #fff}
+
+button:disabled{opacity:.45;cursor:default}
+
+.big{background:var(--acc);color:#fff;box-shadow:0 0 0 .2em var(--wood),inset 0 -.3em #b24a35;font-size:1.1em;padding:1em 1.6em}
+
+.hero{
+position:relative;
+width:100vw;max-width:100vw;
+height:calc(100vh - 64px);
+min-height:560px;
+margin-left:calc(50% - 50vw);
+margin-top:0;
+box-shadow:none;
+overflow:hidden;
+background:#2d2a5c;
+z-index:1
+;box-sizing:border-box;}
+
+.hero canvas{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.hc{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding:6vh 3vw 0;
+text-align:center;
+box-sizing:border-box
+}
+
+.hc h1{
+max-width:96vw;
+margin:0;
+font-size:clamp(28px,6vw,86px);
+line-height:1.08;
+letter-spacing:.05em;
+color:#fff1b8;
+text-shadow:.12em .12em #2b1a0e;
+font-style:normal;
+white-space:nowrap
+}
+.hc .sub{
+max-width:900px;
+margin:1.15em auto 1.6em;
+font-size:clamp(8px,1.25vw,14px);
+line-height:1.8;
+text-shadow:.1em .1em #2b1a0e;
+color:#fff;
+font-style:normal
+}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4em}.grid3 .px{margin:1.4em 0}
+
+/* Home page: equal cards, readable copy, and consistent spacing. */
+.home-intro{margin-top:1.5em;margin-bottom:1.6em;padding:1.4em 1.6em;box-sizing:border-box}
+.home-intro h2{margin-top:0;margin-bottom:.8em;line-height:1.5}
+.home-intro p{margin:.55em 0;font-size:1.42em;line-height:1.65}
+.home-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;align-items:stretch;margin-top:1.4em}
+.home-feature{margin:0!important;min-height:220px;padding:1.3em 1.35em;display:flex;flex-direction:column;box-sizing:border-box}
+.home-feature h3{margin:0 0 .8em;line-height:1.4}
+.home-feature p{margin:0;line-height:1.65;flex:1}
+.home-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.8em;margin-top:.2em}
+.home-actions .btn{margin:0;min-width:170px;text-align:center;box-sizing:border-box}
+
+@media(max-width:800px){
+.home-features{grid-template-columns:1fr}
+.home-feature{min-height:0}
+.hero{height:calc(100vh - 64px);min-height:520px}
+.hc{padding-top:7vh}
+.hc h1{font-size:clamp(22px,8vw,46px);line-height:1.15;white-space:nowrap}
+.hc .sub{max-width:90%;font-size:clamp(7px,2.2vw,11px);line-height:1.65}
+.home-actions{gap:.55em}
+.home-actions .btn{min-width:145px}
+}
+
+.sail{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;align-items:center}@media(max-width:700px){.sail{grid-template-columns:1fr}}
+
+.node{display:grid;grid-template-columns:2.2em 220px 1fr;gap:1em;align-items:center;margin:1.2em 0;padding-left:.4em;border-left:.35em dotted #fff1b8}
+
+@media(max-width:700px){.node{grid-template-columns:1fr}.node b{display:none}}
+
+.node b{background:var(--acc);color:#fff;padding:.6em;text-align:center;margin-left:-1.8em}.node .px{margin:0}.node.lk{opacity:.55}
+
+.frame{position:relative;aspect-ratio:8/5;box-shadow:0 0 0 .3em var(--wood);background:#000;overflow:hidden}.frame canvas{height:100%}
+
+#go{position:absolute;left:1.5%;top:2%;max-width:60%;font-size:.7em;margin:0;padding:.6em .9em;pointer-events:none}
+
+#gb{position:absolute;left:1.5%;bottom:2%;font-size:.6em;color:#fff;text-shadow:.1em .1em #000;min-width:30%}
+
+.bar{margin:.3em 0}.bar i{display:block;height:.7em;background:#7bd88f;border:.15em solid #fff;box-sizing:border-box}
+
+#gps{position:absolute;right:1.5%;top:2%;margin:0;font-size:.65em;padding:.6em .8em}
+
+#ga{position:absolute;right:1.5%;bottom:2%;display:flex;gap:.2em}#ga button{margin:0;font-size:.6em;padding:.7em .8em}
+
+#gd{position:absolute;left:3%;right:3%;bottom:3%;margin:0;display:none}
+
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,16,.72);z-index:8}
+
+.ov .px{margin:0;max-width:92%;max-height:92%;overflow:auto;font-size:.8em}
+
+#pn{position:fixed;z-index:30}
+
+#pad{display:none;gap:2px;grid-template-columns:repeat(3,3.4em);margin:1em 0}#pad button{margin:0;padding:.6em 0}
+
+@media(pointer:coarse){#pad{display:grid}}
+
+.tabs button{display:block;width:100%;text-align:left;font-size:.65em;margin:.4em 0}
+
+.book{display:grid;grid-template-columns:34% 1fr;gap:1.2em}@media(max-width:700px){.book{grid-template-columns:1fr}}
+
+/* ===== Expanded Literary Archive ===== */
+.book{
+    display:grid;
+    grid-template-columns:minmax(210px,27%) minmax(0,1fr);
+    gap:1.5em;
+    align-items:start;
+}
+.archive-shell{padding:1.25em 1.35em}
+.archive-intro{font-family:Georgia,serif;font-size:1.65em;line-height:1.72;margin:.35em 0 1em}
+.archive-content h2{font-size:1.32em;line-height:1.55;margin:.1em 0 .75em}
+.archive-content h3{font-size:.83em;line-height:1.55;margin:1.45em 0 .65em;color:var(--wood)}
+.archive-content p,.archive-content li{font-family:Georgia,serif;font-size:1.5em;line-height:1.68}
+.archive-content ul{padding-left:1.5em;margin:.45em 0 1em}
+.archive-content li{margin:.4em 0}
+.archive-key-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.9em;
+    margin:1em 0;
+}
+.archive-key{
+    background:#f8e9bd;
+    border:.22em solid var(--wood);
+    padding:.9em 1em;
+    box-sizing:border-box;
+}
+.archive-key strong{
+    display:block;
+    font-size:.68em;
+    line-height:1.5;
+    color:var(--wood);
+    margin-bottom:.45em;
+}
+.archive-key p{font-size:1.32em;margin:0;line-height:1.55}
+.archive-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.65em;
+    margin:1.15em 0 .4em;
+}
+.archive-actions button{margin:0}
+.archive-detail{
+    display:none;
+    margin:1.2em 0 0;
+    padding:1em 1.15em;
+    background:#fff0c8;
+    border-left:.45em solid var(--acc);
+}
+.archive-detail.on{display:block}
+.archive-check{
+    margin-top:1.35em;
+    padding:1em 1.1em;
+    background:#ead29a;
+    border:.22em solid var(--wood);
+}
+.archive-check h3{margin-top:0}
+.archive-check button{
+    display:block;
+    width:100%;
+    text-align:left;
+    margin:.55em 0;
+    line-height:1.5;
+}
+.archive-feedback{
+    min-height:1.8em;
+    font-family:Georgia,serif;
+    font-size:1.4em;
+    line-height:1.55;
+    margin:.75em 0 0;
+}
+.tabs{
+    position:sticky;
+    top:74px;
+}
+.tabs button{
+    display:block;
+    width:100%;
+    text-align:left;
+    font-size:.68em;
+    line-height:1.45;
+    margin:.38em 0;
+    padding:.75em .85em;
+}
+.tabs button:disabled{
+    opacity:1;
+    background:#f5dfa3;
+    box-shadow:0 0 0 .2em var(--wood),inset .35em 0 var(--acc);
+}
+@media(max-width:760px){
+    .book{grid-template-columns:1fr}
+    .tabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}
+    .tabs button{margin:0}
+    .archive-key-grid{grid-template-columns:1fr}
+    .archive-intro{font-size:1.48em}
+}
+
+
+.pg{animation:pf .35s}@keyframes pf{from{opacity:0;transform:translateX(12px)}}
+
+.ach{display:inline-block;width:30%;text-align:center;font-size:.6em;margin:.5em 1%;vertical-align:top}.ach canvas{width:3.6em;margin:0 auto 0.4em}.ach.lk canvas{filter:grayscale(1) brightness(.5)}
+
+#toast{
+position:fixed;
+left:50%;
+top:5em;
+transform:translateX(-50%);
+z-index:40;
+font-size:.75em;
+margin:0;
+max-width:90vw;
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+transition:opacity .2s ease,transform .2s ease;
+}
+#toast.on{
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+transform:translateX(-50%) translateY(.4em);
+}
+
+input[type=range]{width:100%}label{display:block;font-size:.75em;margin:.8em 0 .2em}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+@media(max-width:1100px){
+    nav{gap:.18em;padding-left:.65em;padding-right:.65em}
+    nav a{font-size:.7em;padding:.5em .55em}
+    nav button{font-size:.66em;padding:.5em .7em}
+    nav .logo{font-size:.8em;padding-right:.5em}
+}
+@media(max-width:820px){
+    nav{gap:.1em}
+    nav a{font-size:.62em;padding:.48em .4em}
+    nav button{font-size:.6em;padding:.48em .55em}
+    nav .logo{font-size:.72em;padding-right:.3em}
+}
+
+
+/* ===== Balanced typography + natural scrolling ===== */
+:root{
+    --pixel:"Press Start 2P","Courier New",monospace;
+    --reading:"Libre Baskerville",Georgia,serif;
+}
+
+/* Normal browser/trackpad vertical scrolling */
+html{
+    margin:0;
+    padding:0;
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:var(--wood);
+    scroll-padding-top:64px;
+}
+
+body{
+    margin:0;
+    width:100%;
+    max-width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:visible;
+    background:linear-gradient(180deg,#2a7f8e 0%,#226b7f 38%,#1b536c 70%,#14324a 100%) fixed;
+}
+
+/* Do not restrict trackpad/touch scrolling */
+html,body,main,#view,section,.px{
+    touch-action:auto;
+    overscroll-behavior:auto;
+}
+
+/* Pixel font: titles, navigation, buttons, labels */
+nav,
+nav a,
+nav button,
+h1,
+h2,
+h3,
+button,
+.btn,
+.big,
+.tabs button,
+.archive-key strong,
+.archive-check h3,
+#go,
+#gb,
+#gps,
+#ga button{
+    font-family:var(--pixel);
+}
+
+/* Reading font: explanations and longer content */
+p,
+li,
+.px p,
+.px li,
+.home-intro p,
+.home-feature p,
+.archive-intro,
+.archive-content p,
+.archive-content li,
+.archive-key p,
+.archive-detail p,
+.archive-detail li,
+.archive-check p,
+.archive-check li{
+    font-family:var(--reading);
+}
+
+/* Keep the original compact overall sizing */
+body{
+    font-size:11px;
+    line-height:1.7;
+}
+
+.px p,
+.px li{
+    font-size:1.45em;
+    line-height:1.5;
+}
+
+/* Keep Home cards at their previous readable size */
+.home-intro p{
+    font-size:1.42em;
+    line-height:1.65;
+}
+
+.home-feature p{
+    font-size:1.42em;
+    line-height:1.6;
+}
+
+/* ONLY adjust Literary Archive hierarchy where it was inconsistent */
+.archive-intro{
+    font-size:1.46em;
+    line-height:1.62;
+    margin:.35em 0 1em;
+}
+
+.archive-content h2{
+    font-size:1.38em;
+    line-height:1.5;
+    margin:.1em 0 .75em;
+}
+
+.archive-content h3{
+    font-size:.84em;
+    line-height:1.5;
+    margin:1.3em 0 .65em;
+}
+
+.archive-content p,
+.archive-content li{
+    font-size:1.34em;
+    line-height:1.58;
+}
+
+.archive-key strong{
+    font-size:.66em;
+    line-height:1.5;
+}
+
+.archive-key p{
+    font-size:1.24em;
+    line-height:1.55;
+}
+
+.archive-check p,
+.archive-detail p,
+.archive-check li,
+.archive-detail li{
+    font-size:1.28em;
+    line-height:1.58;
+}
+
+/* Keep buttons compact */
+button,
+.btn{
+    font-size:.85em;
+}
+
+.big{
+    font-size:1.1em;
+}
+
+/* Preserve the nav size the user already liked */
+nav a{
+    font-size:.76em;
+}
+
+nav button{
+    font-size:.7em;
+}
+
+/* Ensure no horizontal document scroll */
+*{
+    box-sizing:border-box;
+}
+
+
+/* ===== FINAL targeted typography + scrolling fixes ===== */
+
+/* Normal browser scrolling: vertical only, including two-finger trackpads */
+html{
+    margin:0;
+    padding:0;
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overscroll-behavior-x:none;
+    background:var(--wood);
+}
+
+body{
+    margin:0;
+    padding:0;
+    width:100%;
+    max-width:100%;
+    min-height:100vh;
+    overflow-x:hidden !important;
+    overflow-y:visible !important;
+    overscroll-behavior-x:none;
+}
+
+/* Never block wheel/trackpad gestures on ordinary page content */
+main,
+#view,
+section,
+.px,
+.book,
+.archive-shell,
+.archive-content,
+.node,
+.sail{
+    touch-action:auto !important;
+}
+
+/* Keep the HOME hero exactly in the established retro display style */
+.hero .hc h1{
+    font-family:"Press Start 2P","Courier New",monospace !important;
+    font-size:clamp(28px,6vw,86px) !important;
+    line-height:1.08 !important;
+    white-space:nowrap !important;
+}
+
+.hero .hc .sub{
+    font-family:"Press Start 2P","Courier New",monospace !important;
+    font-size:clamp(8px,1.25vw,14px) !important;
+    line-height:1.8 !important;
+}
+
+.home-actions .btn{
+    font-family:"Press Start 2P","Courier New",monospace !important;
+}
+
+/* Pixel font stays on UI/title elements */
+nav,
+nav a,
+nav button,
+h1,
+h2,
+h3,
+button,
+.btn,
+.tabs button,
+.archive-key strong,
+.archive-check h3,
+#go,
+#gb,
+#gps,
+#ga button{
+    font-family:"Press Start 2P","Courier New",monospace;
+}
+
+/* Normal literary font for actual reading text */
+.px p,
+.px li,
+.archive-intro,
+.archive-content p,
+.archive-content li,
+.archive-key p,
+.archive-detail p,
+.archive-detail li,
+.archive-check p,
+.archive-check li,
+.node p,
+.node li,
+.sail p,
+.sail li{
+    font-family:"Libre Baskerville",Georgia,serif !important;
+}
+
+/* IMPORTANT: Do not enlarge general inner-page text */
+.px p,
+.px li{
+    font-size:1.22em !important;
+    line-height:1.58 !important;
+}
+
+/* Story Journey / Sea Adventure explanatory content */
+.sail p,
+.sail li,
+.node p,
+.node li{
+    font-size:1.18em !important;
+    line-height:1.58 !important;
+}
+
+/* Keep section headings obviously larger than body copy */
+.sail h2,
+.node h2{
+    font-size:1.12em !important;
+    line-height:1.45 !important;
+}
+
+.sail h3,
+.node h3{
+    font-size:.86em !important;
+    line-height:1.5 !important;
+}
+
+/* Literary Archive: fix hierarchy only, without making everything huge */
+.archive-content h2{
+    font-size:1.30em !important;
+    line-height:1.48 !important;
+    margin:.08em 0 .7em !important;
+}
+
+.archive-content h3{
+    font-size:.82em !important;
+    line-height:1.5 !important;
+    margin:1.2em 0 .6em !important;
+}
+
+.archive-intro{
+    font-size:1.26em !important;
+    line-height:1.62 !important;
+}
+
+.archive-content p,
+.archive-content li{
+    font-size:1.18em !important;
+    line-height:1.6 !important;
+}
+
+.archive-key strong{
+    font-size:.64em !important;
+    line-height:1.45 !important;
+}
+
+.archive-key p{
+    font-size:1.08em !important;
+    line-height:1.55 !important;
+}
+
+.archive-check p,
+.archive-check li,
+.archive-detail p,
+.archive-detail li{
+    font-size:1.12em !important;
+    line-height:1.58 !important;
+}
+
+/* Keep archive sidebar and buttons compact */
+.tabs button{
+    font-size:.64em !important;
+}
+
+.archive-actions button{
+    font-size:.82em !important;
+}
+
+/* Game overlay: readable normal font, compact size */
+.ov .px p,
+.ov .px li{
+    font-family:"Libre Baskerville",Georgia,serif !important;
+    font-size:1.14em !important;
+    line-height:1.55 !important;
+}
+
+.ov .px h2{
+    font-size:1.08em !important;
+}
+
+.ov .px h3{
+    font-size:.82em !important;
+}
+
+/* Preserve the smaller nav proportions already approved */
+nav a{
+    font-size:.76em !important;
+}
+
+nav button{
+    font-size:.7em !important;
+}
+
+/* Prevent accidental horizontal document growth */
+*{
+    box-sizing:border-box;
+}
+
+
+/* ===== Final font + hero balance ===== */
+:root{
+    --pixel:"Press Start 2P","Courier New",monospace;
+    --typewriter:"Courier Prime","Courier New",monospace;
+}
+
+/* Keep the hero title readable on one line */
+.hero .hc h1{
+    font-family:var(--pixel) !important;
+    font-size:clamp(24px,4.8vw,64px) !important;
+    line-height:1.1 !important;
+    letter-spacing:.04em !important;
+    white-space:nowrap !important;
+    max-width:96vw !important;
+}
+
+/* Subtitle stays retro but more compact */
+.hero .hc .sub{
+    font-family:var(--pixel) !important;
+    font-size:clamp(7px,.95vw,12px) !important;
+    line-height:1.65 !important;
+    max-width:78% !important;
+}
+
+/* Typewriter-style font for readable content */
+p,
+li,
+.px p,
+.px li,
+.home-intro p,
+.home-feature p,
+.archive-intro,
+.archive-content p,
+.archive-content li,
+.archive-key p,
+.archive-detail p,
+.archive-detail li,
+.archive-check p,
+.archive-check li,
+.sail p,
+.sail li,
+.node p,
+.node li,
+.ov .px p,
+.ov .px li{
+    font-family:var(--typewriter) !important;
+    font-weight:400;
+}
+
+/* Preserve compact sizing */
+.px p,
+.px li{
+    font-size:1.22em !important;
+    line-height:1.55 !important;
+}
+
+.home-intro p{
+    font-size:1.28em !important;
+    line-height:1.58 !important;
+}
+
+.home-feature p{
+    font-size:1.24em !important;
+    line-height:1.58 !important;
+}
+
+/* Inner pages remain compact */
+.sail p,
+.sail li,
+.node p,
+.node li{
+    font-size:1.15em !important;
+    line-height:1.52 !important;
+}
+
+/* Archive hierarchy only */
+.archive-intro{
+    font-size:1.22em !important;
+    line-height:1.55 !important;
+}
+
+.archive-content p,
+.archive-content li{
+    font-size:1.14em !important;
+    line-height:1.55 !important;
+}
+
+.archive-key p{
+    font-size:1.08em !important;
+    line-height:1.5 !important;
+}
+
+.archive-detail p,
+.archive-detail li,
+.archive-check p,
+.archive-check li{
+    font-size:1.1em !important;
+    line-height:1.52 !important;
+}
+
+/* Keep UI pixelated */
+nav,
+nav a,
+nav button,
+h1,
+h2,
+h3,
+button,
+.btn,
+.big,
+.tabs button,
+.archive-key strong,
+.archive-check h3,
+#go,
+#gb,
+#gps,
+#ga button{
+    font-family:var(--pixel) !important;
+}
+
+/* Mobile hero title should remain readable */
+@media(max-width:800px){
+    .hero .hc h1{
+        font-size:clamp(20px,7vw,42px) !important;
+    }
+
+    .hero .hc .sub{
+        font-size:clamp(6px,1.8vw,10px) !important;
+        max-width:88% !important;
+    }
+}
+
+
+/* ===== Quick Check typography fix ===== */
+.archive-check > p{
+    font-family:"Courier Prime","Courier New",monospace !important;
+    font-size:1.12em !important;
+    line-height:1.55 !important;
+    margin:.55em 0 .8em !important;
+}
+
+.archive-check button{
+    font-family:"Press Start 2P","Courier New",monospace !important;
+    font-size:.68em !important;
+    line-height:1.55 !important;
+    padding:.8em 1em !important;
+    margin:.45em 0 !important;
+    width:100%;
+    text-align:left;
+}
+
+.archive-check h3{
+    font-size:.78em !important;
+    margin:0 0 .65em !important;
+}
+
+.archive-feedback{
+    font-family:"Courier Prime","Courier New",monospace !important;
+    font-size:1.02em !important;
+    line-height:1.5 !important;
+    margin:.75em 0 0 !important;
+}
+
+
+/* ===== Quick Check spacing + emphasis refinement ===== */
+.archive-check{
+    padding:1.25em 1.35em !important;
+}
+
+.archive-check h3{
+    font-size:.8em !important;
+    margin:0 0 .8em !important;
+}
+
+.archive-check > p:first-of-type{
+    font-family:"Courier Prime","Courier New",monospace !important;
+    font-size:1.14em !important;
+    line-height:1.6 !important;
+    font-weight:700 !important;
+    margin:.2em 0 1.15em !important;
+}
+
+.archive-check button{
+    font-family:"Press Start 2P","Courier New",monospace !important;
+    font-size:.64em !important;
+    font-weight:400 !important;
+    line-height:1.6 !important;
+    padding:1em 1.15em !important;
+    margin:.7em 0 !important;
+    width:100%;
+    text-align:left;
+    min-height:3.8em;
+}
+
+.archive-check button + button{
+    margin-top:.8em !important;
+}
+
+.archive-feedback{
+    margin-top:1em !important;
+    padding-top:.2em;
+}
+
+
+/* ===== Site footer: presenters + references ===== */
+.site-footer{
+    width:100%;
+    margin-top:2.5em;
+    padding:1.8em 1.2em 2.2em;
+    background:var(--wood);
+    color:#fff1b8;
+    border-top:.35em solid #3a2415;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+.site-footer .footer-inner{
+    width:min(980px,94vw);
+    margin:0 auto;
+}
+
+.site-footer h2{
+    margin:0 0 .9em;
+    color:#fff1b8;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.82em;
+    line-height:1.5;
+    text-shadow:none;
+}
+
+.site-footer p,
+.site-footer a{
+    font-family:"Courier Prime","Courier New",monospace;
+    font-size:1.05em;
+    line-height:1.55;
+}
+
+.site-footer .presented-by{
+    margin:.2em 0 1.35em;
+}
+
+.site-footer .refs{
+    margin-top:1em;
+    padding-top:1em;
+    border-top:.15em solid rgba(255,241,184,.35);
+}
+
+.site-footer .refs a{
+    display:block;
+    color:#fff1b8;
+    text-decoration:underline;
+    overflow-wrap:anywhere;
+    margin:.45em 0;
+}
+
+.site-footer .refs a:hover,
+.site-footer .refs a:focus-visible{
+    color:#fff;
+}
+
+@media(max-width:700px){
+    .site-footer{
+        padding:1.5em .9em 1.9em;
+    }
+    .site-footer p,
+    .site-footer a{
+        font-size:.98em;
+    }
+}
+
+
+/* ===== Interactive homepage section ===== */
+.home-intro{
+    position:relative;
+    margin-top:1.6em;
+}
+
+.home-intro .intro-short{
+    margin-bottom:.85em;
+}
+
+.home-more{
+    display:none;
+    margin-top:.9em;
+    padding-top:.9em;
+    border-top:.16em dashed rgba(107,67,37,.45);
+}
+
+.home-more.on{
+    display:block;
+}
+
+.home-intro .learn-more-btn{
+    margin:.8em 0 0;
+}
+
+.home-choice-title{
+    text-align:center;
+    margin:2.1em 0 1.15em;
+    color:#fff1b8;
+    text-shadow:.12em .12em #2b1a0e;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:clamp(13px,1.3vw,18px);
+    line-height:1.5;
+}
+
+.home-features{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1.25em;
+    align-items:stretch;
+}
+
+.home-feature{
+    position:relative;
+    min-height:270px;
+    padding:1.25em 1.25em 1.2em;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+
+.home-feature:hover,
+.home-feature:focus-within{
+    transform:translateY(-5px);
+    background:#f8e9bd;
+    box-shadow:
+        0 .45em 0 #3a2415,
+        0 0 0 .25em var(--wood),
+        0 0 0 .5em var(--pap),
+        0 0 0 .75em var(--wood);
+}
+
+.home-feature .feature-icon{
+    width:54px;
+    height:54px;
+    margin:0 auto 1em;
+    display:grid;
+    place-items:center;
+    background:#e8c26a;
+    border:.22em solid var(--wood);
+    box-shadow:inset 0 -.25em #c4964a;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:1.35em;
+    line-height:1;
+    color:var(--ink);
+}
+
+.home-feature h3{
+    text-align:center;
+    margin:.15em 0 .55em;
+}
+
+.home-feature .feature-kicker{
+    text-align:center;
+    margin:0 0 .7em;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.62em !important;
+    line-height:1.55 !important;
+    color:var(--wood);
+}
+
+.home-feature p{
+    text-align:left;
+    margin:.15em 0 .9em;
+    flex:1;
+}
+
+.home-feature .feature-action{
+    align-self:center;
+    margin-top:auto;
+}
+
+.home-feature .feature-action .btn{
+    margin:0;
+}
+
+@media(max-width:850px){
+    .home-features{
+        grid-template-columns:1fr;
+    }
+    .home-feature{
+        min-height:0;
+    }
+}
+
+
+.site-footer{
+    width:100%;
+    margin-top:2.6em;
+    padding:1.8em 1.2em 2.1em;
+    background:var(--wood);
+    color:#fff1b8;
+    border-top:.35em solid #3a2415;
+    box-sizing:border-box;
+}
+.site-footer .footer-inner{
+    width:min(980px,94vw);
+    margin:0 auto;
+}
+.site-footer h2{
+    margin:0 0 .85em;
+    color:#fff1b8;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.8em;
+    line-height:1.5;
+    text-shadow:none;
+}
+.site-footer .presented-by{
+    margin:.2em 0 1.3em;
+}
+.site-footer p,
+.site-footer a{
+    font-family:"Courier Prime","Courier New",monospace;
+    font-size:1em;
+    line-height:1.55;
+}
+.site-footer .refs{
+    padding-top:1em;
+    border-top:.15em solid rgba(255,241,184,.35);
+}
+.site-footer .reference-entry{
+    margin:.85em 0;
+}
+.site-footer a{
+    color:#fff1b8;
+    overflow-wrap:anywhere;
+}
+.site-footer a:hover,
+.site-footer a:focus-visible{
+    color:#fff;
+}
+
+
+/* ===== Interactive Literary Archive redesign ===== */
+.archive-shell{
+    display:grid;
+    grid-template-columns:minmax(220px,25%) minmax(0,1fr);
+    gap:1.4em;
+    align-items:start;
+}
+
+.archive-sidebar{
+    position:sticky;
+    top:82px;
+}
+
+.archive-progress-card{
+    margin-top:.8em;
+    padding:.9em;
+    background:#f1d582;
+    border:.2em solid var(--wood);
+}
+
+.archive-progress-label{
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.58em;
+    line-height:1.5;
+    margin-bottom:.65em;
+}
+
+.archive-progress-track{
+    width:100%;
+    height:12px;
+    background:#d2a957;
+    border:.15em solid var(--wood);
+    overflow:hidden;
+}
+
+.archive-progress-fill{
+    height:100%;
+    background:var(--acc);
+    width:0;
+    transition:width .25s ease;
+}
+
+.archive-topic{
+    min-width:0;
+}
+
+.archive-topic-hero{
+    padding:1.1em 1.2em;
+    background:#f8e9bd;
+    border:.22em solid var(--wood);
+    margin-bottom:1.15em;
+}
+
+.archive-topic-hero h2{
+    margin:.05em 0 .7em;
+}
+
+.archive-topic-hero p{
+    margin:0;
+}
+
+.archive-discover-title{
+    margin:1.25em 0 .8em;
+}
+
+.archive-discovery-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.85em;
+}
+
+.discovery-card{
+    position:relative;
+    min-height:170px;
+    padding:1em 1em 1.05em;
+    border:.22em solid var(--wood);
+    background:#f8e9bd;
+    cursor:pointer;
+    transition:transform .16s ease,background .16s ease,box-shadow .16s ease;
+}
+
+.discovery-card:hover,
+.discovery-card:focus-visible{
+    transform:translateY(-3px);
+    background:#fff0c8;
+    outline:none;
+    box-shadow:0 .3em 0 #3a2415;
+}
+
+.discovery-card.open{
+    background:#fff0c8;
+}
+
+.discovery-card .discovery-state{
+    display:inline-block;
+    margin-bottom:.6em;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.54em;
+    line-height:1.4;
+    color:var(--wood);
+}
+
+.discovery-card h3{
+    margin:.1em 0 .6em;
+}
+
+.discovery-card .discovery-short{
+    margin:0;
+}
+
+.discovery-card .discovery-full{
+    display:none;
+    margin-top:.8em;
+    padding-top:.75em;
+    border-top:.14em dashed rgba(107,67,37,.45);
+}
+
+.discovery-card.open .discovery-full{
+    display:block;
+}
+
+.archive-connect{
+    display:none;
+    margin-top:1.15em;
+    padding:1em 1.1em;
+    background:#fff0c8;
+    border-left:.45em solid var(--acc);
+}
+
+.archive-connect.on{
+    display:block;
+}
+
+.archive-connect h3{
+    margin-top:0;
+}
+
+.archive-didyouknow{
+    display:none;
+    margin-top:1.15em;
+    padding:1em 1.1em;
+    background:#ead29a;
+    border:.22em solid var(--wood);
+}
+
+.archive-didyouknow.on{
+    display:block;
+}
+
+.archive-didyouknow strong{
+    display:block;
+    margin-bottom:.55em;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.62em;
+    line-height:1.45;
+}
+
+.archive-check.locked{
+    opacity:.62;
+}
+
+.archive-lock-note{
+    font-family:"Courier Prime","Courier New",monospace;
+    font-size:1.05em;
+    line-height:1.5;
+    margin:.2em 0 .9em;
+}
+
+.archive-check button[disabled]{
+    cursor:not-allowed;
+}
+
+.archive-reward{
+    display:none;
+    margin-top:1em;
+    padding:.9em 1em;
+    background:#e7d892;
+    border:.22em solid var(--wood);
+}
+
+.archive-reward.on{
+    display:block;
+}
+
+.archive-reward strong{
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.6em;
+    line-height:1.45;
+}
+
+.archive-next-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:1.2em;
+}
+
+.archive-sidebar .tabs button{
+    position:relative;
+    padding-left:2.25em !important;
+}
+
+.archive-sidebar .tabs button::before{
+    content:"○";
+    position:absolute;
+    left:.8em;
+    top:50%;
+    transform:translateY(-50%);
+    font-family:"Courier Prime","Courier New",monospace;
+    font-size:1.25em;
+}
+
+.archive-sidebar .tabs button.explored::before{
+    content:"✓";
+}
+
+.archive-sidebar .tabs button.current::before{
+    content:"●";
+}
+
+@media(max-width:820px){
+    .archive-shell{
+        grid-template-columns:1fr;
+    }
+
+    .archive-sidebar{
+        position:static;
+    }
+
+    .archive-sidebar .tabs{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:.4em;
+    }
+
+    .archive-sidebar .tabs button{
+        margin:0;
+    }
+
+    .archive-discovery-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* ===== Readability fix for Literary Archive text ===== */
+.archive-topic-hero,
+.archive-topic-hero h2,
+.archive-topic-hero p,
+.discovery-card,
+.discovery-card h3,
+.discovery-card .discovery-short,
+.discovery-card .discovery-full,
+.archive-connect,
+.archive-connect h3,
+.archive-connect p,
+.archive-didyouknow,
+.archive-didyouknow strong,
+.archive-didyouknow p,
+.archive-check,
+.archive-check h3,
+.archive-check p,
+.archive-check strong,
+.archive-feedback,
+.archive-reward,
+.archive-reward strong,
+.archive-reward p{
+    color: var(--ink) !important;
+}
+
+.archive-discover-title{
+    color: var(--wood) !important;
+}
+
+.archive-topic-hero h2,
+.archive-connect h3,
+.archive-check h3{
+    color: var(--wood) !important;
+}
+
+.archive-topic-hero,
+.archive-connect,
+.archive-didyouknow,
+.archive-check,
+.archive-reward,
+.discovery-card{
+    text-shadow: none !important;
+}
+
+
+/* ===== Interactive Journal redesign ===== */
+.journal-dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.9em;
+    margin:1.3em 0 1.5em;
+}
+.journal-stat{
+    background:#f8e9bd;
+    border:.22em solid var(--wood);
+    padding:1em;
+    text-align:center;
+}
+.journal-stat .label{
+    display:block;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.56em;
+    line-height:1.5;
+    color:var(--wood);
+    margin-bottom:.6em;
+}
+.journal-stat .value{
+    display:block;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:1.02em;
+    line-height:1.4;
+    color:var(--ink);
+    margin-bottom:.7em;
+}
+.journal-bar{
+    height:12px;
+    background:#d2a957;
+    border:.15em solid var(--wood);
+    overflow:hidden;
+}
+.journal-bar > span{
+    display:block;
+    height:100%;
+    background:var(--acc);
+}
+.journal-recent{
+    margin:1.5em 0;
+    padding:1.1em 1.2em;
+    background:#fff0c8;
+    border-left:.45em solid var(--acc);
+    color:var(--ink);
+}
+.journal-recent h2,.journal-recent h3{color:var(--wood)}
+.journal-filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.55em;
+    margin:1.1em 0 1.25em;
+}
+.journal-filters button{
+    margin:0;
+    font-size:.66em;
+}
+.journal-filters button.active{
+    background:var(--acc);
+    color:#fff;
+}
+.journal-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1em;
+}
+.journal-card{
+    background:#f8e9bd;
+    border:.22em solid var(--wood);
+    padding:1em 1.05em;
+    min-height:170px;
+    display:flex;
+    flex-direction:column;
+    color:var(--ink);
+}
+.journal-card.locked{
+    background:#ead29a;
+    opacity:.78;
+    text-align:center;
+    justify-content:center;
+}
+.journal-card .entry-state{
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.54em;
+    color:var(--wood);
+    line-height:1.45;
+    margin-bottom:.6em;
+}
+.journal-card h3{
+    margin:.15em 0 .55em;
+    color:var(--wood);
+}
+.journal-card .entry-type{
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:.55em;
+    color:var(--wood);
+    line-height:1.4;
+    margin-bottom:.7em;
+}
+.journal-card .entry-preview{
+    margin:0;
+}
+.journal-card .entry-full{
+    display:none;
+    margin-top:.8em;
+    padding-top:.8em;
+    border-top:.14em dashed rgba(107,67,37,.45);
+}
+.journal-card.open .entry-full{display:block}
+.journal-card .entry-action{
+    margin-top:auto;
+    padding-top:.9em;
+}
+.journal-card .entry-action button{
+    margin:0;
+    font-size:.64em;
+}
+.journal-achievements{
+    margin-top:2em;
+}
+.journal-ach-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.8em;
+}
+.journal-ach-card{
+    padding:1em;
+    background:#f8e9bd;
+    border:.22em solid var(--wood);
+    text-align:center;
+    color:var(--ink);
+}
+.journal-ach-card.locked{
+    opacity:.48;
+    filter:grayscale(1);
+}
+.journal-medal{
+    width:52px;
+    height:52px;
+    margin:0 auto .7em;
+    display:grid;
+    place-items:center;
+    border:.2em solid var(--wood);
+    background:#e8c26a;
+    font-family:"Press Start 2P","Courier New",monospace;
+    font-size:1em;
+    color:var(--ink);
+}
+.journal-ach-card h3{margin:.25em 0 .55em;color:var(--wood)}
+.journal-ach-card p{margin:0}
+@media(max-width:900px){
+    .journal-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .journal-ach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+    .journal-grid{grid-template-columns:1fr}
+    .journal-dashboard{grid-template-columns:1fr}
+    .journal-ach-grid{grid-template-columns:1fr}
+}
+
+
+/* ===== Lighter ocean background below the front-page hero ===== */
+html{
+    background:#2a7f8e;
+}
+
+body{
+    background:linear-gradient(180deg,#2a7f8e 0%,#226b7f 38%,#1b536c 70%,#14324a 100%) fixed !important;
+    background-attachment:fixed !important;
+}
+
+/* The front-page hero/canvas keeps its own original sunset artwork. */
+.hero{
+    background:#2d2a5c;
+}
+
+
+/* ===== Make archive "Discover the Topic" heading clearly visible ===== */
+.archive-discover-title{
+    color:#fff1b8 !important;
+    text-shadow:.12em .12em #2b1a0e !important;
+    font-family:"Press Start 2P","Courier New",monospace !important;
+}
+
+
+/* ===== Archive progress text contrast ===== */
+.archive-progress-label{
+    color:var(--ink) !important;
+    text-shadow:none !important;
+}
+
+</style></head><body>
+
+<nav id="nav"></nav><main id="view"></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h2>Presented By</h2>
+    <p class="presented-by">Hershey Hestiada and Chariesse M. Lobabrio</p>
+
+    <div class="refs">
+      <h2>References</h2>
+
+      <p class="reference-entry">
+        <em>The Old Man and the Sea Study Guide | Literature Guide | LitCharts</em>. (2025, April 4). LitCharts.
+        <a href="https://share.google/m5HSPuViLRA4KqT5s" target="_blank" rel="noopener noreferrer">
+          https://share.google/m5HSPuViLRA4KqT5s
+        </a>
+      </p>
+
+      <p class="reference-entry">
+        Smith, T. (2026, October 19). <em>The Old Man and the Sea</em>. Britannica. Retrieved November 27, 2026, from
+        <a href="https://www.britannica.com/topic/The-Old-Man-and-the-Sea-novel-by-Hemingway" target="_blank" rel="noopener noreferrer">
+          https://www.britannica.com/topic/The-Old-Man-and-the-Sea-novel-by-Hemingway
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<div id="pn" class="ov"></div><div id="toast" class="px"></div>
+
+<script>
+
+/* ===== Core, state, helpers ===== */
+
+const $=s=>document.querySelector(s),view=$("#view"),pn=$("#pn");let g,T=0,ANI=null;const K={};
+
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)};
+
+const lc=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=p(a),B=p(b);return"rgb("+A.map((v,i)=>(v+(B[i]-v)*t)|0).join(",")+")"};
+
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+
+const fresh=()=>({vis:[],got:[],kp:0,ach:[],arc:[],qd:[],stg:0,set:{m:.8,mu:.6,sx:.8,mute:0}});
+
+let S=fresh();try{const j=localStorage.getItem("bts2");if(j)S=Object.assign(fresh(),JSON.parse(j))}catch(e){}
+
+const save=()=>{try{localStorage.setItem("bts2",JSON.stringify(S))}catch(e){}};
+
+function open(h){pn.innerHTML=`<div class="px">${h}</div>`;pn.style.display="flex";sx.click()}
+
+function shut(){pn.style.display="none";sx.click()}
+
+function toast(t){const e=$("#toast");e.innerHTML=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
+
+
+
+/* ===== Audio (synthesized live: music, ambience, effects on separate buses) ===== */
+
+let AC,MG,MU,SX,AF,AG,mode="page";
+
+function audio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MU=AC.createGain();SX=AC.createGain();MU.connect(MG);SX.connect(MG);MG.connect(AC.destination);
+
+ const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+
+ const s=AC.createBufferSource();s.buffer=b;s.loop=true;AF=AC.createBiquadFilter();AF.type="lowpass";AG=AC.createGain();AG.gain.value=0;
+
+ const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.11;lg.gain.value=.03;l.connect(lg);lg.connect(AG.gain);s.connect(AF);AF.connect(AG);AG.connect(MU);s.start();l.start();vol();amb(mode);
+
+ const sc=[0,2,4,7,9],ch=[[146,220],[110,165],[98,147],[110,165]];let n=0;
+
+ setInterval(()=>{if(n%8==0)ch[(n>>3)%4].forEach(f=>tone(f,3.9,"sine",.05,0,MU));if(n%2==0||Math.random()<.35)tone(294*Math.pow(2,sc[Math.random()*5|0]/12),1.3,"triangle",.035,0,MU);if(mode=="sea"&&GM.st==5&&GM.run)tone(55,.45,"sawtooth",.05,40,MU);n++},520);
+
+ setInterval(()=>{if(Math.random()<.5){tone(2300+Math.random()*700,.08,"sine",.03,3200,MU);setTimeout(()=>tone(2600,.07,"sine",.03,3400,MU),110)}},3500)}
+
+function tone(f,d,ty,v,sl,bus){if(!AC)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=ty||"square";o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);a.gain.setValueAtTime(v||.05,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(bus||SX);o.start(t);o.stop(t+d)}
+
+function vol(){if(!AC)return;MG.gain.value=S.set.mute?0:S.set.m;MU.gain.value=S.set.mu;SX.gain.value=S.set.sx}
+
+function amb(m){mode=m;if(!AC)return;const t=AC.currentTime;AF.frequency.setTargetAtTime(m=="sea"?800:550,t,.5);AG.gain.setTargetAtTime(m=="sea"?.13:.07,t,.5)}
+
+const sx={click:()=>tone(520,.07,"square",.04),pick:()=>{tone(660,.08,"triangle",.07);setTimeout(()=>tone(880,.1,"triangle",.07),80)},win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.28,"triangle",.07),i*110)),splash:()=>tone(220,.12,"sawtooth",.012,90),reel:()=>tone(900,.03,"square",.02),thump:()=>tone(70,.35,"sawtooth",.12,30),hit:()=>tone(300,.1,"square",.06,120),warn:()=>tone(180,.3,"square",.05,120)};
+
+function sndPanel(){const s=S.set;open(`<h2>Sound</h2><label>Master volume</label><input type="range" min="0" max="1" step=".05" value="${s.m}" oninput="S.set.m=+this.value;vol();save()"><label>Music and ambience</label><input type="range" min="0" max="1" step=".05" value="${s.mu}" oninput="S.set.mu=+this.value;vol();save()"><label>Sound effects</label><input type="range" min="0" max="1" step=".05" value="${s.sx}" oninput="S.set.sx=+this.value;vol();save()"><label><input type="checkbox" ${s.mute?"checked":""} onchange="S.set.mute=this.checked?1:0;vol();save()"> Mute all</label><button onclick="shut()">Close</button>`)}
+
+
+
+/* ===== Content ===== */
+
+const DS={world:["Santiago’s World","Setting","A small Cuban fishing village beside the Gulf Stream frames a life ruled by the sea."],
+
+streak:["84 Days Without a Fish","Exposition and characterization","The streak sets the stakes and shows Santiago’s stubborn pride and hope."],
+
+manolin:["Manolin’s Loyalty","Character relationships","Manolin keeps caring for Santiago after his parents move him to a luckier boat. Their bond gives the story warmth and a future."],
+
+prep:["Tools of a Craftsman","Characterization through objects","Worn, patched, well-kept equipment shows skill, poverty, and patience."],
+
+gulf:["Into the Gulf Stream","Rising action","Santiago goes farther out than other fishermen. His pride and ambition lead him into danger."],
+
+marlin:["The Worthy Opponent","Symbolism and conflict","The marlin is a noble equal. The central conflict is man against nature, fought with respect."],
+
+brother:["My Brother, the Fish","Theme: kinship with nature","He admires the fish yet must kill it, which gives the struggle moral weight."],
+
+endure:["Endurance","Perseverance and courage","Pain, hunger, and exhaustion test his will. Dignity comes from effort."],
+
+alone:["Alone at Sea","Loneliness and internal monologue","He talks aloud and wishes the boy were here. The narration shares his thoughts."],
+
+final:["The Harpoon","Climax","Killing the marlin is Santiago’s greatest achievement, yet the voyage home remains."],
+
+sharks:["The Sharks","Symbols of loss","The sharks are indifferent forces that strip his prize. Victory and loss are tied together."],
+
+dignity:["Destroyed, Not Defeated","Theme: dignity","He loses the fish, but his spirit stays whole."],
+
+return:["The Return","Falling action and Christian imagery","He carries his mast uphill and collapses into sleep, echoing suffering and sacrifice."],
+
+lions:["The Lions","Symbolism and resolution","His dream of lions on an African beach stands for youth, strength, and peace."]};
+
+const CH=[
+
+{t:"Santiago’s World",d:"A modest shack beside the Gulf Stream.",ev:"We meet an aging Cuban fisherman whose life is shaped by the sea and by poverty.",c:["Santiago: proud, skilled, humble"],h:[["Look at the harbor","Small skiffs rock at the dock. Here, life depends on the sea.","world"],["Read the faded sign","Nothing is fancy. The people are poor, practical, and proud of their craft.",0]],q:["Where is the novel set?",["A Cuban fishing village","A Greek island","A Maine harbor"],0,"It is set near Havana, Cuba."]},
+
+{t:"The 84-Day Losing Streak",d:"Eighty-four days with no fish.",ev:"Manolin was moved to a luckier boat but still brings food and bait. They talk baseball and Joe DiMaggio.",c:["Santiago","Manolin: loyal apprentice"],h:[["Talk with Manolin","His parents think Santiago is unlucky, so they put him on another boat. He still brings food, bait, and company.","manolin"],["Hear the village talk","Some younger fishermen laugh. Older ones feel sorry for Santiago. He is not angry.","streak"]],q:["Why does Manolin fish on another boat?",["His parents think Santiago is unlucky","Santiago dismissed him","He moved away"],0,"His parents made him switch, yet he stays loyal."]},
+
+{t:"Preparing for the 85th Day",d:"Tools, bait, and a patched sail.",ev:"Santiago readies his skiff. Eighty-five is a number he hopes will be lucky.",c:["Santiago","Manolin helps carry gear"],h:[["Check the fishing gear","Hand lines, a gaff, and a harpoon, old but well kept.","prep"],["Look at the patched sail","Flour sacks patch the sail, like a flag of permanent defeat. Santiago still hopes.",0]],q:["What does the patched sail suggest?",["Wealth","Poverty and defeat, yet hope","A new boat"],1,"It shows hardship alongside his determination."]},
+
+{t:"Sailing into the Gulf Stream",d:"Out past the other boats, alone.",ev:"Santiago rows farther than usual before dawn. Pride and hope push him toward deeper water.",c:["Santiago, alone"],h:[["Watch the birds","Birds circling low hint at fish below. Santiago reads the sea like a craftsman.","gulf"],["Look back at the shore","The village shrinks. He is going farther than the others dare.",0]],q:["Who goes with Santiago on the voyage?",["Manolin","Nobody, he sails alone","A crew of three"],1,"He sails alone on day 85."],stage:1},
+
+{t:"The Great Marlin",d:"Something huge takes the bait.",ev:"A giant marlin hooks itself and tows the skiff. The central conflict begins.",c:["Santiago","The marlin: a noble opponent"],h:[["Feel the line","The fish is far stronger than the skiff. It will not come up easily.","marlin"],["Speak to the fish","Santiago admires the marlin and calls it brother, even though he must kill it.","brother"]],q:["What does the marlin mainly symbolize?",["A worthy opponent","A treasure","A warning"],0,"Santiago respects it as his equal."],stage:2},
+
+{t:"Endurance at Sea",d:"Two days and two nights of struggle.",ev:"Hunger, cramps, and exhaustion test Santiago. He keeps going and speaks to himself and the fish.",c:["Santiago, suffering but determined"],h:[["Eat raw fish","He forces himself to eat so he will have the strength to continue.",0],["Talk aloud","Alone, he speaks to himself and wishes the boy were here.","alone"],["Endure the pain","Cramped hands and a cut back. He refuses to give up.","endure"]],q:["What do Santiago’s struggles mostly show?",["Perseverance","Laziness","Greed"],0,"His endurance is the heart of the book."],stage:3},
+
+{t:"The Sharks",d:"Blood in the water.",ev:"After Santiago kills the marlin, sharks attack. He fights with whatever he has, but loses the fish.",c:["Santiago","The sharks: indifferent destroyers"],h:[["Watch the water","Blood draws the first shark. Santiago knows the fight cannot be won cleanly.","sharks"],["Take up the club","With his tools gone, he fights on. His body is beaten but his spirit is not.","dignity"]],q:["What do the sharks represent?",["Loss and destruction","Friendship","Wealth"],0,"They strip his prize."],stage:5},
+
+{t:"The Return Home",d:"A skeleton and a dream.",ev:"Santiago returns at night with only the marlin’s skeleton. Manolin cries and promises to fish with him again. Santiago dreams of lions.",c:["Santiago","Manolin","The fishermen"],h:[["Examine the skeleton","Fishermen measure it. A tourist mistakes it for a shark.",0],["Meet Manolin","He cries, brings hot coffee, and promises they will fish together again.","return"],["Look at the dream","Santiago sleeps and dreams of lions on an African beach.","lions"]],q:["What does Santiago dream of at the end?",["Lions","A storm","Baseball"],0,"The lions stand for youth and peace."],stage:6}];
+
+const ST=["Sailing into the Gulf Stream","The Marlin Takes the Bait","Endurance at Sea","The Final Catch","The Sharks","Return Home"];
+
+const INS=["Sail with the arrow keys or WASD. Follow the golden compass dots to the birds above the fish.","Hold SPACE (or the A button) to pull. Release to ease off. Keep the tension in the green zone and tire the marlin. Ease off when it surges.","Survive two days and nights. Press R to rest, E to eat, D to drink, L to adjust the line. Watch your bars.","Wait for the marlin to circle close, then press SPACE when the marker is in the red zone.","Sharks attack from the left, right, top, or bottom. Press the matching arrow key when a shark is close. Your weapons will not last.","Sail the skeleton back to the shore, following the compass."];
+
+const AR=[
+{
+ id:"bio",
+ title:"Hemingway’s Biography",
+ intro:"Ernest Hemingway was an American novelist and journalist whose experiences with war, travel, sport, and fishing strongly influenced his fiction. He was born in Oak Park, Illinois, in 1899 and began his writing career as a newspaper reporter.",
+ discoveries:[
+  ["Early Life and Journalism","Hemingway began as a journalist before serving as an ambulance driver in Italy during the First World War.","His early reporting work influenced his direct writing style, while his wartime experiences exposed him to injury, endurance, and conflict—ideas that later appeared throughout his fiction."],
+  ["Cuba and Fishing","Hemingway lived for long periods in Cuba and became familiar with deep-sea fishing.","His knowledge of Cuban waters, boats, fish, currents, and fishing practices helped make Santiago’s environment feel detailed and believable."],
+  ["Writing Style","Hemingway became known for concise prose and for leaving deeper meanings beneath simple descriptions.","This approach is often connected with his “iceberg” principle, where the surface action is clear but much of the emotional or thematic meaning is implied."],
+  ["Recognition","The Old Man and the Sea helped restore Hemingway’s literary reputation.","The novella received the 1953 Pulitzer Prize for Fiction, and Hemingway received the Nobel Prize in Literature in 1954."]
+ ],
+ connectTitle:"Why his life matters to the novel",
+ connect:"Hemingway’s experience around Cuba and his familiarity with fishing directly shaped the physical world of the novella. Santiago is fictional, but the setting, fishing details, and sense of life at sea reflect environments and activities Hemingway knew well.",
+ fact:"Hemingway spent many years in Cuba and regularly fished in the waters surrounding the island.",
+ q:"Which part of Hemingway’s life most directly helped him describe Santiago’s fishing world?",
+ opts:["His experience around Cuba and deep-sea fishing","His childhood in Illinois alone","His work only as a newspaper editor"],
+ ans:0,
+ feedback:"His years in Cuba and his interest in deep-sea fishing gave him firsthand knowledge of the environment and activity represented in the novella."
+},
+{
+ id:"back",
+ title:"Background of the Novel",
+ intro:"The Old Man and the Sea was published in 1952. The story is set in Cuba and the nearby Gulf Stream, where Santiago, an elderly fisherman, begins an extraordinary struggle after a long period without a successful catch.",
+ discoveries:[
+  ["Publication","The novella was published in 1952 and quickly became one of Hemingway’s best-known later works.","Its success brought renewed attention to Hemingway at a time when some critics believed his strongest writing was already behind him."],
+  ["Cuban Setting","The story’s fishing village and the Gulf Stream are essential to the plot.","Santiago’s livelihood, isolation, danger, and relationship with nature all depend on this setting."],
+  ["Literary Recognition","The novella received major recognition soon after publication.","It won the 1953 Pulitzer Prize for Fiction and contributed to Hemingway’s international reputation."],
+  ["Focused Form","The novella uses a small cast and a concentrated plot.","Because the action is tightly focused, Santiago’s struggle can carry broader meanings about endurance, pride, dignity, and loss."]
+ ],
+ connectTitle:"Why the setting matters",
+ connect:"The Cuban and Gulf Stream setting is not simply decorative. It creates the conditions for Santiago’s work, his isolation far from shore, and his direct confrontation with nature.",
+ fact:"Hemingway lived in Cuba and was familiar with fishing communities and offshore waters near the island.",
+ q:"Why is the Cuban and Gulf Stream setting important?",
+ opts:["It creates the physical world in which Santiago’s livelihood and struggle take place","It is only decorative and has no connection to the conflict","It mainly explains American city life"],
+ ans:0,
+ feedback:"The setting is essential because Santiago’s work, isolation, danger, and relationship with nature all depend on the sea."
+},
+{
+ id:"plot",
+ title:"Plot Summary",
+ intro:"The plot follows Santiago before, during, and after his greatest fishing struggle. It moves from an ordinary problem—eighty-four days without a catch—to an extreme test of endurance and finally to a return home in which success and loss exist at the same time.",
+ discoveries:[
+  ["Beginning","Santiago has gone eighty-four days without catching a fish.","Manolin still cares for him, but the boy’s parents have moved him to another boat because they believe Santiago is unlucky."],
+  ["Rising Action","On the eighty-fifth day, Santiago sails farther into the Gulf Stream and hooks an enormous marlin.","The marlin pulls his skiff for a prolonged struggle that tests his patience, strength, and skill."],
+  ["Climax","After enduring pain, hunger, fatigue, and isolation, Santiago finally kills the marlin.","The victory is physically exhausting, but it proves the extent of Santiago’s skill and determination."],
+  ["Ending","Sharks attack the marlin during Santiago’s journey home.","He returns with only the skeleton, but his endurance, identity as a fisherman, and bond with Manolin remain important."]
+ ],
+ connectTitle:"Why the ending is not a simple failure",
+ connect:"Santiago loses the marlin’s flesh, so materially he returns with far less than he hoped. Yet the skeleton proves the extraordinary size of his catch, Manolin’s loyalty is renewed, and Santiago’s endurance is not erased.",
+ fact:"The ending separates physical loss from inner defeat, which is one of the novella’s central ideas.",
+ q:"What happens after Santiago kills the marlin?",
+ opts:["Sharks attack it while he sails home","He immediately sells it in the village","Manolin joins him at sea"],
+ ans:0,
+ feedback:"The sharks gradually destroy the marlin’s flesh during Santiago’s return journey."
+},
+{
+ id:"chars",
+ title:"Characters",
+ intro:"The characters are few, but each plays an important role in showing Santiago’s values, relationships, and struggle. Even figures who are absent from the central voyage help readers understand his thoughts and motivations.",
+ discoveries:[
+  ["Santiago","An aging but highly skilled Cuban fisherman.","He is poor and physically worn, yet disciplined, proud of his craft, respectful of nature, and determined to endure hardship."],
+  ["Manolin","A boy who learned from Santiago and remains devoted to him.","His care provides companionship and hope, while also suggesting that Santiago’s knowledge will continue through another generation."],
+  ["The Marlin","Santiago’s great opponent at sea.","He admires its strength and beauty, which makes their conflict more complex than a simple hunter-versus-prey struggle."],
+  ["The Sharks","Forces that attack Santiago’s hard-won catch.","They intensify the question of whether effort still has value when its material reward is destroyed."]
+ ],
+ connectTitle:"How the relationships shape Santiago",
+ connect:"Santiago’s bond with Manolin shows his need for companionship, while his respect for the marlin reveals that he does not see nature only as something to conquer. These relationships make his struggle emotional as well as physical.",
+ fact:"Santiago repeatedly wishes Manolin were with him during the voyage, emphasizing both loneliness and affection.",
+ q:"Why is Manolin important even though he is not on the main voyage?",
+ opts:["His loyalty and care reveal Santiago’s human relationships and offer hope at the end","He secretly catches the marlin for Santiago","He serves mainly as the story’s villain"],
+ ans:0,
+ feedback:"Manolin’s loyalty shows that Santiago is not completely alone in life, even though he faces the central struggle alone at sea."
+},
+{
+ id:"themes",
+ title:"Themes",
+ intro:"The novella explores several connected themes rather than presenting a single lesson. Santiago’s struggle becomes meaningful because his physical hardship forces him to confront pride, isolation, respect for nature, loss, and the question of what makes a person defeated.",
+ discoveries:[
+  ["Perseverance and Endurance","Santiago continues despite hunger, wounds, cramps, exhaustion, and the marlin’s strength.","His persistence shows that endurance is not only physical; it also depends on discipline, purpose, and mental strength."],
+  ["Pride and Humility","His pride pushes him to sail far out and prove his ability.","At the same time, he respects the marlin’s greatness and later reflects on whether he went too far."],
+  ["Humanity and Nature","Santiago depends on the sea while also struggling against creatures within it.","He admires the marlin even while trying to kill it, showing that his relationship with nature is both respectful and conflicted."],
+  ["Dignity in Loss","The sharks destroy the marlin’s flesh.","However, Santiago’s courage, effort, skill, and identity as a fisherman are not erased by the loss."]
+ ],
+ connectTitle:"How the themes work together",
+ connect:"The themes overlap throughout Santiago’s journey. His pride leads him into a difficult challenge, his endurance keeps him going, his respect for nature complicates the struggle, and the ending asks whether dignity can survive material loss.",
+ fact:"Santiago’s repeated wish for Manolin also makes companionship and loneliness important themes throughout the voyage.",
+ q:"Which idea best explains the novel’s treatment of defeat?",
+ opts:["A person may lose the material reward yet preserve dignity through courage and endurance","Any loss automatically means the struggle had no value","Winning depends only on physical strength"],
+ ans:0,
+ feedback:"The novella repeatedly distinguishes material loss from inner defeat, which is central to Santiago’s character."
+},
+{
+ id:"symb",
+ title:"Symbols",
+ intro:"Several images and objects in the novella carry meaning beyond their literal role in the plot. Their significance develops through repetition and through Santiago’s thoughts and experiences.",
+ discoveries:[
+  ["The Marlin","The marlin is both a real fish and a possible symbol of an ideal challenge.","Santiago respects it as a worthy opponent, so the marlin can represent beauty, strength, pride, and the value of striving toward something difficult."],
+  ["The Sharks","The sharks consume Santiago’s hard-won prize.","They are often interpreted as forces of destruction, loss, or circumstances that can damage what a person has worked to achieve."],
+  ["The Lions","Santiago repeatedly dreams of lions on African beaches.","These dreams are commonly associated with youth, strength, vitality, and a peaceful memory that remains with him despite age and exhaustion."],
+  ["The Sea","The sea is Santiago’s workplace, source of food, and source of danger.","It can represent nature as something humans depend on, admire, and struggle within but cannot completely control."]
+ ],
+ connectTitle:"Why symbols matter",
+ connect:"The symbols deepen the novella without replacing the literal story. The marlin is still a fish, the sharks are still predators, and the sea remains a real setting, but each can also help readers think about Santiago’s values and struggle.",
+ fact:"Readers often notice religious imagery in Santiago’s suffering and in the way he carries the mast after returning home.",
+ q:"What do Santiago’s dreams of lions most strongly suggest?",
+ opts:["Youth, strength, and remembered vitality","Fear of the marlin","His desire to leave Cuba permanently"],
+ ans:0,
+ feedback:"The lions are associated with Santiago’s youth and with a sense of strength and renewal."
+},
+{
+ id:"elem",
+ title:"Literary Elements",
+ intro:"Hemingway uses a restrained style and a tightly focused narrative to make a simple fishing story carry deeper psychological and symbolic meaning. The literary techniques work together rather than appearing as isolated devices.",
+ discoveries:[
+  ["Point of View","The story uses third-person narration but often stays close to Santiago’s perspective.","Readers experience his reasoning, memories, fears, and determination even though the narrator is not Santiago himself."],
+  ["Internal Monologue","Santiago frequently speaks aloud or reflects privately while alone at sea.","These thoughts reveal his emotional state and allow the reader to follow a solitary struggle without losing access to his mind."],
+  ["Symbolism","The marlin, sharks, lions, sea, and other recurring images can carry additional meanings.","Their symbolic value grows because the story repeatedly connects them with Santiago’s thoughts and experiences."],
+  ["Repetition","Certain thoughts and references appear again and again.","Santiago repeatedly thinks about Manolin, Joe DiMaggio, endurance, and the fish, emphasizing what he depends on mentally during the struggle."]
+ ],
+ connectTitle:"Hemingway’s iceberg principle",
+ connect:"Hemingway is associated with the idea that a writer can omit explanations while still allowing readers to sense deeper meaning beneath the surface. In this novella, direct physical action often carries larger ideas about pride, suffering, dignity, nature, and defeat.",
+ fact:"The story’s simple sentences and concrete details are part of what makes its deeper meanings feel understated rather than directly announced.",
+ q:"Why is internal monologue especially important in this story?",
+ opts:["It reveals Santiago’s thoughts during long periods when he is physically alone","It introduces dozens of new characters","It replaces the setting completely"],
+ ans:0,
+ feedback:"Much of the central action occurs with Santiago alone at sea, so his thoughts help readers understand his emotional and mental struggle."
+},
+{
+ id:"quot",
+ title:"Important Quotations",
+ intro:"The novella’s most memorable statements are important because they express ideas developed through Santiago’s actions. Rather than treating quotations as isolated lines, it is more useful to connect them with the situation in which they appear and the theme they support.",
+ discoveries:[
+  ["Destroyed but Not Defeated","One of the novella’s best-known ideas separates physical destruction from inner defeat.","The sharks can destroy the marlin’s flesh, but they cannot erase the effort, courage, and skill Santiago demonstrated."],
+  ["Respect for the Marlin","Santiago repeatedly speaks about the marlin with admiration.","This shows that he views the fish as a worthy opponent rather than merely as an object to capture."],
+  ["Longing for Manolin","Santiago repeatedly wishes the boy were with him.","These moments emphasize loneliness, companionship, and the emotional importance of their relationship."],
+  ["Going Too Far","Santiago later reflects on whether he traveled too far from shore.","The thought connects ambition and pride with the consequences that follow his success."]
+ ],
+ connectTitle:"How to analyze a quotation",
+ connect:"A useful quotation analysis identifies the context, explains what is happening at that moment, and connects the statement to a larger idea about character, conflict, or theme.",
+ fact:"A quotation becomes stronger evidence when it is explained rather than simply copied.",
+ q:"What is the best way to use a quotation in literary analysis?",
+ opts:["Connect the line to its context and explain how it supports a theme or character idea","List the line without explaining it","Treat every quotation as having exactly the same meaning"],
+ ans:0,
+ feedback:"Quotations become meaningful evidence when they are connected to context, character, and theme."
+},
+{
+ id:"interp",
+ title:"Critical Interpretation",
+ intro:"The Old Man and the Sea supports more than one reasonable interpretation. Literary analysis does not require every reader to reach exactly the same conclusion; instead, an interpretation should be supported by details from the text.",
+ discoveries:[
+  ["A Story of Endurance","Santiago can be read as a figure whose worth is shown by how he continues under pressure.","This interpretation focuses on his discipline, courage, and refusal to surrender emotionally."],
+  ["Pride and Overreaching","His decision to sail far into the Gulf Stream can be interpreted in different ways.","It may appear as admirable ambition, excessive pride, or a mixture of both."],
+  ["Christian Imagery","Some readers connect Santiago’s suffering and return with Christian images of sacrifice.","The interpretation is supported by details such as his wounded body and the way he carries the mast."],
+  ["Art and Struggle","Some readers connect Santiago’s difficult achievement with the challenge of creating something valuable.","This interpretation sees the marlin as a hard-won achievement that outside forces later damage."]
+ ],
+ connectTitle:"Why interpretations can differ",
+ connect:"The novella does not announce one final meaning. Its restrained style leaves room for readers to connect recurring details in different ways, as long as those interpretations are supported by evidence.",
+ fact:"A strong interpretation explains both what the reader believes and what details from the text support that conclusion.",
+ q:"What makes a literary interpretation strong?",
+ opts:["It uses details from the text to support a clear explanation","It depends only on personal opinion with no evidence","It must be identical to every other reader’s interpretation"],
+ ans:0,
+ feedback:"Interpretation allows different conclusions, but those conclusions should be supported by textual evidence."
+},
+{
+ id:"rel",
+ title:"Lessons and Relevance Today",
+ intro:"Although the novella was published in the twentieth century, its central concerns remain recognizable. Readers can connect Santiago’s experience with persistence, mentorship, work, failure, respect for the natural world, and the difference between external success and personal integrity.",
+ discoveries:[
+  ["Resilience","Santiago continues despite pain, exhaustion, and loss.","His experience can be connected with difficult goals that require discipline even when the outcome cannot be guaranteed."],
+  ["Mentorship","Santiago’s relationship with Manolin shows how knowledge and experience can be shared.","Their bond also suggests that a person’s influence can continue through another generation."],
+  ["Respect for Nature","Santiago admires the marlin even while struggling against it.","This complicates the idea that human beings simply dominate nature and instead presents people as participants in a larger natural world."],
+  ["Meaning of Success","Santiago returns without the marlin’s flesh.","The ending encourages readers to ask whether success should be measured only by material results or also by skill, effort, courage, and dignity."]
+ ],
+ connectTitle:"Connecting the novella to personal experience",
+ connect:"A modern reader might connect Santiago’s struggle with goals that require long effort but do not guarantee the expected reward. The novella asks what a person can preserve—character, skill, relationships, or dignity—when circumstances cannot be fully controlled.",
+ fact:"The story does not promise that effort always produces material success; instead, it asks what remains valuable when the outcome changes.",
+ q:"Which modern idea best connects with Santiago’s experience?",
+ opts:["Resilience when effort does not guarantee the outcome","Avoiding every difficult challenge","Judging success only by material reward"],
+ ans:0,
+ feedback:"Santiago’s story is especially relevant to resilience because he continues to act with discipline and courage even when he cannot control the final outcome."
+}
+];
+
+const ACH=[["a1","A Fisherman’s Beginning","Explore chapters 1 to 3"],["a2","The Worthy Opponent","Finish Stage 2"],["a3","Against the Current","Finish Stage 3"],["a4","The Great Marlin","Finish Stage 4"],["a5","Still Standing","Finish Stage 5"],["a6","Literary Explorer","Read 4 archive pages"],["a7","Master of Symbolism","Find marlin, shark, lion entries"],["a8","Keeper of the Journal","Collect 8 entries"],["a9","Beyond the Shore","Finish the Sea Adventure"]];
+
+function chk(){const A=(id,c)=>{if(c&&!S.ach.includes(id)){S.ach.push(id);sx.win();save()}};A("a1",[1,2,3].every(n=>S.vis.includes(n)));A("a2",S.stg>=2);A("a3",S.stg>=3);A("a4",S.stg>=4);A("a5",S.stg>=5);A("a6",S.arc.length>=4);A("a7",["marlin","sharks","lions"].every(x=>S.got.includes(x)));A("a8",S.got.length>=8);A("a9",S.stg>=6)}
+
+function gain(id){if(!id||S.got.includes(id))return;S.got.push(id);S.kp+=10;sx.pick();toast("New discovery<br><br>"+DS[id][0]);save();chk()}
+
+
+
+/* ===== Pixel art ===== */
+
+const SA={h:"#d9b24c",k:"#c98a5e",b:"#eee",s:"#c9b48a",p:"#5b4a3a"},MA={h:"#2b1a0e",k:"#d29a6c",s:"#3b7ac4",p:"#7b5a3a"};
+
+function ch(x,y,p,f,d,bob){y=(y+(bob||0))|0;x|=0;const k=f?1:0;R(x+1,y+12,6,1,"#0003");R(x+1,y+10,2,2-k,p.p);R(x+5,y+10,2,1+k,p.p);R(x+1,y+6,6,4,p.s);R(x,y+7,1,3,p.k);R(x+7,y+7,1,3,p.k);R(x+1,y+2,6,4,p.k);if(p.b)R(x+1,y+5,6,2,p.b);R(x+(d>0?4:2),y+3,1,1,"#111");R(x,y,8,2,p.h);R(x-1,y+1,10,1,p.h)}
+
+function palm(x,y){const s=Math.sin(T/30+x)*2;R(x,y,3,16,"#6b4325");R(x-6+s,y-3,8,2,"#4a8a3a");R(x+2+s,y-3,8,2,"#4a8a3a");R(x-3+s,y-6,12,2,"#5da04a");R(x-8+s*1.5,y,6,2,"#3f7a32");R(x+5+s*1.5,y,6,2,"#3f7a32")}
+
+function boat(x,y){x|=0;y|=0;R(x,y,34,4,"#3a2415");R(x+3,y+4,28,3,"#2b1a0e");R(x+16,y-22,1,22,"#2b1a0e");R(x+17,y-20,10,15,"#c9b48a");R(x+19,y-13,4,4,"#a89468");ch(x+5,y-10,SA,0,1,0)}
+
+function marlin(x,y,d,s){g.save();g.translate(x|0,y|0);g.scale(d*(s||1),s||1);R(0,0,30,6,"#3f6fa0");R(2,4,26,3,"#c9d8e8");R(30,2,3,3,"#3f6fa0");R(-14,2,14,1,"#2b3a50");R(8,-5,12,5,"#2f5a8a");R(30,-3,6,4,"#2f5a8a");R(30,5,6,4,"#2f5a8a");R(3,1,1,1,"#000");g.restore()}
+
+function shark(x,y,d,s){
+ g.save();
+ g.translate(x|0,y|0);
+ g.scale(d*(s||1),s||1);
+ R(0,1,27,6,"#596978");
+ R(4,5,20,3,"#9aabb7");
+ R(27,2,4,3,"#596978");
+ R(-9,2,9,2,"#596978");
+ R(-13,0,5,4,"#596978");
+ R(-13,5,5,4,"#596978");
+ R(9,-5,8,6,"#4b5966");
+ R(12,7,7,4,"#4b5966");
+ R(23,2,1,1,"#111");
+ g.restore();
+}
+
+function mside(x,y,f){R(x,y+3,38,1,"#eee");for(let i=0;i<36;i+=4)R(x+i,y,1,7,"#eee");R(x,y,38*f/100,7,"#3f6fa0");R(x,y+4,38*f/100,3,"#c9d8e8");R(x-6,y+1,6,5,f>0?"#3f6fa0":"#eee");R(x-18,y+3,12,1,"#2b3a50");R(x+38,y-2,6,12,f>0?"#2f5a8a":"#eee")}
+
+function fin(x,y){x|=0;y|=0;R(x+5,y,3,3,"#555d6b");R(x+3,y+3,7,3,"#555d6b");R(x,y+6,14,2,"#555d6b");R(x-7,y+9,28,1,"#fff8")}
+
+function skel(x,y){R(x,y,40,1,"#eee");for(let i=0;i<36;i+=4)R(x+i,y-3,1,7,"#eee");R(x-9,y-2,9,4,"#eee");R(x-19,y,10,1,"#cfd8dc");R(x+40,y-4,6,9,"#eee")}
+
+function lion(x,y){R(x,y,18,8,"#d9a44a");R(x+16,y-6,10,12,"#a8742a");R(x+18,y-3,7,7,"#d9a44a");R(x+23,y-1,1,1,"#000");R(x+1,y+8,3,5,"#d9a44a");R(x+13,y+8,3,5,"#d9a44a");R(x-6,y+1,6,2,"#d9a44a")}
+
+const SC=[["#6d3a7c","#fde7a8",100,"sun village"],["#8a4a7c","#fbd09a",100,"sun village figs"],["#1b1740","#6d3a7c",100,"stars moon dock figs boat"],["#4aa3d8","#cfeefc",100,"sun boat birds"],["#4aa3d8","#cfeefc",100,"boat marlin line"],["#e8765a","#4a3270",100,"boat line moon"],["#10102a","#2b2a5c",100,"boat fins moon"],["#6d3a7c","#fde7a8",100,"sun village skel figs"],["#f2b35a","#fde7a8",100,"sun lions"]];
+
+function scn(c,k,t){g=c.getContext("2d");const[a,b,hz,f]=SC[k],dk=k==5||k==6||k==2;
+
+ for(let i=0;i<12;i++)R(0,i*hz/12,320,hz/12+1,lc(a,b,i/11));
+
+ if(/stars/.test(f))for(let i=0;i<28;i++)R(i*47%320,i*29%80,1,1,(t/20+i)%7<.5?"#fff":"#ffe6a0");
+
+ if(/sun/.test(f))for(let y=-16;y<=0;y++){const w=Math.sqrt(256-y*y)|0;R(220-w,hz+y,w*2,1,"#fff1b8")}
+
+ if(/moon/.test(f)){R(236,30,16,16,"#f3efd8");R(242,30,10,16,"#d8d4bc")}
+
+ for(let y=hz;y<200;y+=3)R(0,y,320,3,((y/3+(t/20|0))&1)?(dk?"#10304a":"#2a7f8e"):(dk?"#0d2840":"#2f8b9a"));
+
+ if(/village/.test(f)){R(0,150,320,50,"#dcc08a");R(16,120,56,10,"#8a6a3a");R(20,130,48,28,"#b98a5a");R(38,140,12,18,"#4a2e17");R(26,136,8,6,"#9ed3e0");palm(250,132);palm(290,138)}
+
+ if(/dock/.test(f)){R(110,150,140,7,"#8a5a2b");for(let x=112;x<250;x+=10)R(x,157,2,10,"#4a2e17")}
+
+ if(/figs/.test(f)){ch(120,138,SA,0,1,0);ch(138,140,MA,0,-1,0)}
+
+ if(/boat/.test(f))boat(/dock/.test(f)?200:140,132+Math.sin(t/25)*1.5);
+
+ if(/marlin/.test(f)){g.globalAlpha=.65;marlin(230,164,-1);g.globalAlpha=1}
+
+ if(/line/.test(f))for(let i=0;i<20;i++)R(162+i*3,134+i*1.5,2,1,"#f3e2b3");
+
+ if(/fins/.test(f))[60,210,275].forEach((x,i)=>fin(x+Math.sin(t/30+i)*6,152+i*7));
+
+ if(/birds/.test(f))for(let i=0;i<3;i++){const x=(t*.4+i*90)%340-10,y=40+i*14;R(x,y,3,1,"#fff");R(x+3,y-1,3,1,"#fff");R(x+6,y,3,1,"#fff")}
+
+ if(/skel/.test(f))skel(180,168);
+
+ if(/lions/.test(f)){R(0,130,320,70,"#f0d89a");lion(60,150);lion(130,160);lion(200,152)}}
+
+function drawTitle(c,t){g=c.getContext("2d");["#2d2a5c","#4a3270","#6d3a7c","#93447e","#b84f78","#d65f6c","#e8765a","#f2924f","#f7ae5a","#fac56e","#fcd98a","#fde7a8"].forEach((x,i)=>R(0,i*9,320,9,x));
+
+ for(let y=-18;y<=0;y++){const w=Math.sqrt(324-y*y)|0;R(220-w,108+y,w*2,1,"#fff1b8")}
+
+ [[0,24,.12],[1,50,.08],[2,36,.05]].forEach(([k,y,s])=>{const x=((t*s+k*130)%400)-60;R(x,y,40,5,"#f7b88a");R(x+8,y-4,24,5,"#fbd0a0");R(x+14,y+5,30,3,"#d98a7a")});
+
+ for(let y=108;y<200;y+=3){const k=(y-108)/92;R(0,y,320,3,((y/3+(t/20|0))&1)?`rgb(${60-k*40|0},${100-k*40|0},${130-k*30|0})`:`rgb(${50-k*35|0},${88-k*38|0},${120-k*30|0})`)}
+
+ // Calm sea life: a marlin and a shark simply swimming through the hero scene.
+ const mx=((t*.055)%390)-45;
+ const my=157+Math.sin(t/42)*3;
+ g.globalAlpha=.48;
+ marlin(mx,my,1,.72);
+ g.globalAlpha=1;
+
+ const sx=350-((t*.038)%420);
+ const sy=177+Math.sin(t/55+1.8)*2.5;
+ g.globalAlpha=.34;
+ shark(sx,sy,-1,.68);
+ g.globalAlpha=1;
+
+ for(let i=0;i<14;i++)R(220-(10-i*.5)/2+Math.sin(t/15+i)*4,110+i*6,10-i*.5,2,"#ffe6a0");
+
+ boat(88+Math.sin(t/60)*6,125+Math.sin(t/25)*1.5)}
+
+const medal=i=>{const c=document.createElement("canvas");c.width=c.height=16;const o=g;g=c.getContext("2d");const C=["#d9b24c","#5fb4c8","#7aa0d8","#e8765a","#9a9fb0","#8cc474","#c678c4","#d99a4a","#ffd36b"][i];R(3,3,10,10,C);R(2,5,12,6,C);R(5,2,6,12,C);R(4,4,8,8,"#fff6");R(5+i%3,5+(i>>1)%3,5,5,"#2b1a0e");R(7,7,2,2,C);g=o;return c};
+
+
+
+/* ===== Router and nav ===== */
+
+const NAV=[["home","Home"],["journey","Story Journey"],["sea","Sea Adventure"],["archive","Literary Archive"],["journal","My Journal"]];
+
+function setNav(k){
+ const links=NAV.map(n=>{
+  const classes=[];
+  if(n[0]===k)classes.push("on");
+  if(n[0]==="sea")classes.push("sea-link");
+  return `<a href="#${n[0]}" class="${classes.join(" ")}" ${n[0]===k?'aria-current="page"':''}>${n[1]}</a>`
+ }).join("");
+ $("#nav").innerHTML=`<a class="logo" href="#home">BEYOND THE SHORE</a>${links}<button type="button" onclick="sndPanel()" aria-label="Open sound settings">Sound</button>`
+}
+
+function route(){let k=(location.hash||"#home").slice(1);pn.style.display="none";GM.run=0;GM.st=0;ANI=null;scrollTo(0,0);const m=/^chapter-(\d)$/.exec(k);
+
+ if(m){const n=+m[1];if(n<1||n>8||(n>1&&!S.vis.includes(n-1))){toast("Finish the previous chapter first.");location.hash="journey";return}chapter(n);setNav("journey");amb("page");return}
+
+ ({home,journey,sea,archive,journal}[k]||home)();setNav(k);amb(k=="sea"?"sea":"page")}
+
+addEventListener("hashchange",route);addEventListener("click",audio);
+
+
+
+/* ===== Pages ===== */
+
+function home(){view.innerHTML=`<section class="hero"><canvas id="hc" width="320" height="200" aria-label="Pixel-art sunset at sea with Santiago's fishing boat"></canvas><div class="hc"><h1>BEYOND THE SHORE</h1><p class="sub">A Literary Adventure Inspired by Ernest Hemingway’s <em>The Old Man and the Sea</em></p><div class="home-actions"><a class="btn big" href="#journey">Begin Your Journey</a><a class="btn" href="#archive">Literary Archive</a></div></div></section>
+
+<section class="px home-intro">
+<h2>An Interactive Literary Adventure</h2>
+<p class="intro-short"><em>The Old Man and the Sea</em> follows Santiago, an aging Cuban fisherman whose struggle with a giant marlin tests his endurance, pride, and relationship with nature. <strong>Beyond the Shore</strong> turns that journey into an interactive reading and learning experience through guided chapters, literary discoveries, and a playable sea adventure.</p>
+
+<div id="home-more" class="home-more">
+<p>As you explore the site, you can move through eight story chapters, uncover key ideas and literary elements, test your understanding through knowledge checks, and take control of Santiago’s voyage in six interactive stages. The Literary Archive provides additional explanations about characters, themes, symbols, background, quotations, and critical interpretations, while the journal records the discoveries you collect along the way.</p>
+</div>
+
+<button class="learn-more-btn" onclick="toggleHomeMore(this)">Learn More</button>
+</section>
+
+<h2 class="home-choice-title">What Would You Like to Explore?</h2>
+
+<section class="home-features" aria-label="Choose an activity">
+<article class="px home-feature" tabindex="0" onclick="location.hash='journey'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.hash='journey'}">
+<div class="feature-icon" aria-hidden="true">R</div>
+<h3>1. Read & Explore</h3>
+<p class="feature-kicker">8 STORY CHAPTERS</p>
+<p>Follow Santiago’s journey through guided story chapters, scene interactions, character moments, and short knowledge checks.</p>
+<div class="feature-action"><a class="btn" href="#journey" onclick="event.stopPropagation()">Start Reading</a></div>
+</article>
+
+<article class="px home-feature" tabindex="0" onclick="location.hash='sea'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.hash='sea'}">
+<div class="feature-icon" aria-hidden="true">S</div>
+<h3>2. Play the Sea Adventure</h3>
+<p class="feature-kicker">6 INTERACTIVE STAGES</p>
+<p>Take the helm of Santiago’s skiff, manage his strength, face the marlin and sharks, and work your way back toward shore.</p>
+<div class="feature-action"><a class="btn big" href="#sea" onclick="event.stopPropagation()">Set Sail</a></div>
+</article>
+
+<article class="px home-feature" tabindex="0" onclick="location.hash='archive'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.hash='archive'}">
+<div class="feature-icon" aria-hidden="true">L</div>
+<h3>3. Learn & Review</h3>
+<p class="feature-kicker">THEMES • SYMBOLS • CHARACTERS</p>
+<p>Review the novel through the Literary Archive, collect discoveries for your journal, and explore the ideas behind Santiago’s struggle.</p>
+<div class="feature-action"><a class="btn" href="#archive" onclick="event.stopPropagation()">Open Archive</a></div>
+</article>
+</section>`;ANI=t=>drawTitle($("#hc"),t)}
+
+function toggleHomeMore(btn){
+ const box=$("#home-more");
+ if(!box)return;
+ const openNow=box.classList.toggle("on");
+ btn.textContent=openNow?"Show Less":"Learn More";
+ sx.click();
+}
+
+function journey(){view.innerHTML=`<h1>The Story Journey</h1>
+
+<section class="px sail"><canvas id="pv" width="320" height="200"></canvas><div><h2>Play: The Sea Adventure</h2><p>The Sea Adventure transforms major events from Santiago’s voyage into six interactive challenges. You will navigate the skiff, manage limited strength and supplies, struggle with the marlin, defend the catch from sharks, and return toward shore while connecting each stage to the novel’s events.</p><ol>${ST.map(s=>`<li>${s}</li>`).join("")}</ol><a class="btn big" href="#sea">Set Sail</a></div></section>
+
+<h2>The road to the sea: ${S.vis.length}/8 chapters explored</h2>`+CH.map((c,i)=>{const lk=i>0&&!S.vis.includes(i);return`<div class="node ${lk?"lk":""}"><b>${i+1}</b><canvas id="m${i}" width="320" height="200"></canvas><div class="px"><h3>${c.t}</h3><p>${c.d} ${c.ev}</p><button ${lk?"disabled":""} onclick="location.hash='chapter-${i+1}'">${lk?"Locked":"Explore This Chapter"}</button></div></div>`}).join("");
+
+ CH.forEach((c,i)=>scn($("#m"+i),i,0));ANI=t=>scn($("#pv"),4,t)}
+
+function chapter(n){const c=CH[n-1],qd=S.qd.includes(n);
+
+ view.innerHTML=`<p>Chapter ${n} of 8</p><h1>${c.t}</h1><canvas id="sc" width="320" height="200" style="box-shadow:0 0 0 .3em var(--wood)"></canvas>
+
+<div class="px"><p>${c.d}</p><p><b>What happens:</b> ${c.ev}</p></div>
+
+<div class="px"><h3>Interact with the scene</h3>${c.h.map((h,i)=>`<button onclick="hs(${n},${i})">${h[0]}</button>`).join("")}</div>
+
+<div class="px"><h3>Who is here</h3>${c.c.map(x=>`<p>${x}</p>`).join("")}<button onclick="qz(${n})">${qd?"Knowledge check (done)":"Knowledge check"}</button>${c.stage?`<a class="btn big" href="#sea" onclick="S.want=${c.stage}">Play this part</a>`:""}</div>
+
+<div>${n>1?`<button onclick="location.hash='chapter-${n-1}'">Previous</button>`:`<button onclick="location.hash='journey'">Journey map</button>`}<button class="big" onclick="nxt(${n})">${n<8?"Continue Journey":"Set Sail"}</button></div>`;
+
+ ANI=t=>scn($("#sc"),n-1,t)}
+
+function hs(n,i){const h=CH[n-1].h[i];open(`<h3>${h[0]}</h3><p>${h[1]}</p>${h[2]?`<p><b>Discovery:</b> ${DS[h[2]][0]}. ${DS[h[2]][1]}.</p>`:""}<button onclick="shut()">Close</button>`);gain(h[2])}
+
+function qz(n){const q=CH[n-1].q;open(`<h3>Knowledge check</h3><h2>${q[0]}</h2>`+q[1].map((o,i)=>`<button style="display:block;width:100%;text-align:left" onclick="qa(${n},${i})">${o}</button>`).join("")+`<p id="fb"></p>`)}
+
+function qa(n,i){const q=CH[n-1].q,ok=i==q[2];if(ok&&!S.qd.includes(n)){S.qd.push(n);S.kp+=5;save()}sx[ok?"pick":"hit"]();$("#fb").innerHTML=(ok?"Correct! ":"Not quite. ")+q[3]+`<br><button onclick="shut()">Continue</button>`}
+
+function nxt(n){if(!S.vis.includes(n))S.vis.push(n);save();chk();if(n<8)location.hash="chapter-"+(n+1);else location.hash="sea"}
+
+const archiveState={};
+
+function getArchiveState(id){
+ if(!archiveState[id]) archiveState[id]={opened:[],passed:false};
+ return archiveState[id];
+}
+
+function archive(k){
+ k=typeof k==="string"?k:"bio";
+ const a=AR.find(x=>x.id===k)||AR[0];
+ const st=getArchiveState(a.id);
+
+ if(!S.arc.includes(a.id)){
+  S.arc.push(a.id);
+  save();
+ }
+
+ const exploredCount=AR.filter(x=>S.arc.includes(x.id)).length;
+ const pct=Math.round(exploredCount/AR.length*100);
+
+ const tabs=AR.map(x=>{
+   const explored=S.arc.includes(x.id);
+   const cls=[explored?"explored":"",x.id===a.id?"current":""].filter(Boolean).join(" ");
+   return `<button class="${cls}" ${x.id===a.id?"disabled":""} onclick="archive('${x.id}')">${x.title}</button>`;
+ }).join("");
+
+ const cards=a.discoveries.map((d,i)=>{
+   const open=st.opened.includes(i);
+   return `
+   <button type="button" class="discovery-card ${open?"open":""}" onclick="toggleDiscovery('${a.id}',${i},this)">
+     <span class="discovery-state">${open?"DISCOVERED":"DISCOVER"}</span>
+     <h3>${d[0]}</h3>
+     <p class="discovery-short">${d[1]}</p>
+     <p class="discovery-full">${d[2]}</p>
+   </button>`;
+ }).join("");
+
+ const unlocked=st.opened.length>=3;
+
+ const answers=a.opts.map((o,i)=>`
+   <button ${unlocked?"":"disabled"} onclick="archiveQuiz('${a.id}',${i})">${o}</button>
+ `).join("");
+
+ view.innerHTML=`
+ <h1>Literary Archive</h1>
+
+ <div class="archive-shell">
+   <aside class="archive-sidebar">
+     <div class="tabs" aria-label="Literary Archive topics">${tabs}</div>
+     <div class="archive-progress-card">
+       <div class="archive-progress-label">${exploredCount} / ${AR.length} TOPICS EXPLORED</div>
+       <div class="archive-progress-track" aria-label="Archive progress">
+         <div class="archive-progress-fill" style="width:${pct}%"></div>
+       </div>
+     </div>
+   </aside>
+
+   <article class="archive-topic">
+     <section class="archive-topic-hero">
+       <h2>${a.title}</h2>
+       <p>${a.intro}</p>
+     </section>
+
+     <h3 class="archive-discover-title">Discover the Topic</h3>
+     <div class="archive-discovery-grid">
+       ${cards}
+     </div>
+
+     <section id="archive-connect" class="archive-connect ${st.opened.length>=2?"on":""}">
+       <h3>${a.connectTitle}</h3>
+       <p>${a.connect}</p>
+     </section>
+
+     <section id="archive-fact" class="archive-didyouknow ${st.opened.length>=3?"on":""}">
+       <strong>★ DID YOU KNOW?</strong>
+       <p>${a.fact}</p>
+     </section>
+
+     <section class="archive-check ${unlocked?"":"locked"}">
+       <h3>Quick Check</h3>
+       ${unlocked
+          ? `<p><strong>${a.q}</strong></p>${answers}<p id="archive-feedback" class="archive-feedback" aria-live="polite"></p>`
+          : `<p class="archive-lock-note">Explore at least 3 discoveries to unlock this Quick Check.</p>`
+       }
+     </section>
+
+     <section id="archive-reward" class="archive-reward ${st.passed?"on":""}">
+       <strong>✓ KNOWLEDGE CHECK COMPLETE</strong>
+       <p>You completed the Quick Check for this topic. Continue exploring the archive to build your understanding of the novella.</p>
+     </section>
+
+     <div class="archive-next-row">
+       <button onclick="archiveNext('${a.id}')">Next Topic →</button>
+     </div>
+   </article>
+ </div>`;
+}
+
+function toggleDiscovery(id,index,btn){
+ const st=getArchiveState(id);
+ const pos=st.opened.indexOf(index);
+
+ if(pos===-1){
+   st.opened.push(index);
+   sx.pick();
+ }else{
+   st.opened.splice(pos,1);
+   sx.click();
+ }
+
+ archive(id);
+}
+
+function archiveQuiz(id,i){
+ const a=AR.find(x=>x.id===id);
+ const st=getArchiveState(id);
+ if(!a || st.opened.length<3) return;
+
+ const ok=i===a.ans;
+ const f=$("#archive-feedback");
+
+ if(f){
+   f.innerHTML=`<strong>${ok?"Correct.":"Not quite."}</strong> ${a.feedback}`;
+ }
+
+ if(ok && !st.passed){
+   st.passed=true;
+   S.kp=(S.kp||0)+1;
+   save();
+   sx.win();
+
+   const reward=$("#archive-reward");
+   if(reward) reward.classList.add("on");
+ }else{
+   sx[ok?"pick":"hit"]();
+ }
+}
+
+function archiveNext(id){
+ const i=AR.findIndex(x=>x.id===id);
+ const next=AR[(i+1)%AR.length];
+ archive(next.id);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+let journalFilter="all";
+
+function journalCategory(text){
+ const k=(text||"").toLowerCase();
+ if(k.includes("character")||k.includes("opponent")||k.includes("manolin")||k.includes("santiago"))return "characters";
+ if(k.includes("theme")||k.includes("dignity")||k.includes("endurance")||k.includes("pride"))return "themes";
+ if(k.includes("symbol")||k.includes("lion")||k.includes("shark")||k.includes("marlin"))return "symbols";
+ return "story";
+}
+
+function setJournalFilter(f){
+ journalFilter=f;
+ journal();
+}
+
+function toggleJournalEntry(id){
+ const el=document.getElementById(id);
+ if(!el)return;
+ el.classList.toggle("open");
+ const b=el.querySelector(".entry-action button");
+ if(b)b.textContent=el.classList.contains("open")?"Close Entry":"Open Entry";
+ sx.click();
+}
+
+function journal(){
+ const tot=Object.keys(DS).length;
+ const discovered=S.got.length;
+ const discPct=tot?Math.round(discovered/tot*100):0;
+ const chapterPct=Math.round((S.vis.length/8)*100);
+ const stagePct=Math.round((S.stg/6)*100);
+ const latestKey=S.got.length?S.got[S.got.length-1]:null;
+ const latest=latestKey?DS[latestKey]:null;
+
+ const filterButtons=["all","story","characters","themes","symbols"].map(f=>
+  `<button class="${journalFilter===f?"active":""}" onclick="setJournalFilter('${f}')">${f==="all"?"All":f[0].toUpperCase()+f.slice(1)}</button>`
+ ).join("");
+
+ const cards=Object.keys(DS).map((k,idx)=>{
+  const d=DS[k];
+  const unlocked=S.got.includes(k);
+  const cat=journalCategory(`${d[0]} ${d[1]} ${d[2]}`);
+  if(journalFilter!=="all"&&cat!==journalFilter)return "";
+
+  if(!unlocked){
+   return `<article class="journal-card locked">
+    <div class="entry-state">?</div>
+    <h3>Unknown Discovery</h3>
+    <p>Keep exploring the Story Journey and Sea Adventure to reveal this journal entry.</p>
+   </article>`;
+  }
+
+  return `<article class="journal-card" id="journal-entry-${idx}">
+   <div class="entry-state">✓ DISCOVERED</div>
+   <h3>${d[0]}</h3>
+   <div class="entry-type">${d[1]}</div>
+   <p class="entry-preview">${d[2]}</p>
+   <div class="entry-full">
+    <p>This entry was added as you explored the story. Revisit related chapters or the Literary Archive to connect this discovery with the larger ideas of the novella.</p>
+   </div>
+   <div class="entry-action"><button onclick="toggleJournalEntry('journal-entry-${idx}')">Open Entry</button></div>
+  </article>`;
+ }).join("");
+
+ const achCards=ACH.map(a=>{
+  const unlocked=S.ach.includes(a[0]);
+  return `<article class="journal-ach-card ${unlocked?"":"locked"}">
+   <div class="journal-medal">${unlocked?"★":"?"}</div>
+   <h3>${a[1]}</h3>
+   <p>${a[2]}</p>
+  </article>`;
+ }).join("");
+
+ view.innerHTML=`
+ <h1>My Journal</h1>
+
+ <section class="journal-dashboard">
+  <div class="journal-stat">
+   <span class="label">DISCOVERIES</span>
+   <span class="value">${discovered} / ${tot}</span>
+   <div class="journal-bar"><span style="width:${discPct}%"></span></div>
+  </div>
+  <div class="journal-stat">
+   <span class="label">STORY CHAPTERS</span>
+   <span class="value">${S.vis.length} / 8</span>
+   <div class="journal-bar"><span style="width:${chapterPct}%"></span></div>
+  </div>
+  <div class="journal-stat">
+   <span class="label">SEA ADVENTURE</span>
+   <span class="value">${S.stg} / 6</span>
+   <div class="journal-bar"><span style="width:${stagePct}%"></span></div>
+  </div>
+  <div class="journal-stat">
+   <span class="label">KNOWLEDGE POINTS</span>
+   <span class="value">★ ${S.kp}</span>
+   <div class="journal-bar"><span style="width:${Math.min(100,S.kp)}%"></span></div>
+  </div>
+ </section>
+
+ ${latest?`<section class="journal-recent">
+  <h2>Recently Discovered</h2>
+  <h3>${latest[0]}</h3>
+  <p><strong>${latest[1]}.</strong> ${latest[2]}</p>
+ </section>`:""}
+
+ <section>
+  <h2>Your Discoveries</h2>
+  <div class="journal-filters">${filterButtons}</div>
+  <div class="journal-grid">${cards}</div>
+ </section>
+
+ <section class="journal-achievements">
+  <h2>Achievements</h2>
+  <div class="journal-ach-grid">${achCards}</div>
+ </section>
+
+ <div class="px" style="margin-top:2em">
+  <h2>Journal Controls</h2>
+  <p>Your journal updates automatically as you explore the story, Literary Archive, and Sea Adventure.</p>
+  <button onclick="if(confirm('Erase all progress?')){S=fresh();save();route()}">Reset Progress</button>
+ </div>`;
+}
+
+
+
+
+/* ===== SEA ADVENTURE ===== */
+
+let GM={run:0,st:0},V={sta:100,food:100,wat:100,line:100};
+
+function sea(){view.innerHTML=`<h1>Beyond the Shore: The Sea Adventure</h1><div class="frame" id="gm"><canvas id="gc" width="320" height="200"></canvas><div id="go" class="px"></div><div id="gb"></div><button id="gps" onclick="gpause()">Pause</button><div id="ga"></div><div id="gd" class="px"></div><div id="gov" class="ov"></div></div>
+
+<div id="pad"><i></i><button data-k="arrowup">UP</button><i></i><button data-k="arrowleft">LT</button><button data-k="a">A</button><button data-k="arrowright">RT</button><i></i><button data-k="arrowdown">DN</button></div>
+
+<div class="px"><p>Controls: arrow keys or WASD to steer or defend, SPACE to pull and strike, R E D L to manage strength, ESC to pause. Your progress is saved after every stage.</p></div>`;
+
+ document.querySelectorAll("#pad button").forEach(b=>{const k=b.dataset.k;b.onpointerdown=()=>press(k,1);b.onpointerup=b.onpointerleave=()=>press(k,0)});
+
+ GM={run:0,st:0};const w=S.want;S.want=0;
+
+ ovl(`<h2>Set Sail</h2><p>This playable adventure follows six major stages inspired by Santiago’s voyage. Each stage uses a different mechanic to represent navigation, endurance, the struggle with the marlin, the shark attacks, and the return home.</p><ol>${ST.map((s,i)=>`<li>${S.stg>i?"[Done] ":""}${s}</li>`).join("")}</ol>`+(S.stg>0&&S.stg<6?`<button class="big" onclick="init(${S.stg+1})">Continue: Stage ${S.stg+1}</button><button onclick="init(1)">Start over</button>`:`<button class="big" onclick="init(${w&&w<=S.stg+1?w:1})">${S.stg>=6?"Sail again":"Set Sail"}</button>`));
+
+ ANI=gframe}
+
+const ovl=h=>{$("#gov").innerHTML=`<div class="px">${h}</div>`;$("#gov").style.display="flex"},hov=()=>$("#gov").style.display="none";
+
+function init(n){GM={st:n,run:0,vx:0,vy:0,face:1,bx:n==6?700:70,by:n==6?90:500,gx:n==6?70:700,gy:n==6?500:90,msg:"",mt:0};
+
+ if(n==2){V.sta=100;V.line=100;Object.assign(GM,{tens:40,tired:0,ns:3,surge:0,warn:0})}
+
+ if(n==3){Object.assign(V,{sta:85,food:75,wat:75,line:90});Object.assign(GM,{hr:0,cd:0,eat:3,drink:4})}
+
+ if(n==4)Object.assign(GM,{att:3,hit:0});
+
+ if(n==5){V.sta=60;Object.assign(GM,{flesh:100,wp:[["harpoon",1],["knife",2],["club",3]],sk:null,left:10,gap:90,flash:0,over:0})}
+
+ $("#ga").innerHTML=n==3?["R:Rest","E:Eat","D:Drink","L:Line"].map(x=>`<button onclick="a3('${x[0].toLowerCase()}')">${x}</button>`).join(""):"";
+
+ $("#gd").style.display="none";$("#go").innerHTML=`<b>Stage ${n}/6: ${ST[n-1]}</b>`;
+
+ ovl(`<h2>Stage ${n}: ${ST[n-1]}</h2><p>${INS[n-1]}</p><button class="big" onclick="hov();GM.run=1">Start</button>`)}
+
+function done(n){GM.run=0;S.stg=Math.max(S.stg,n);const d=[0,"gulf","marlin","endure","final","sharks","return"][n];gain(d);if(n==3)gain("alone");if(n==5)gain("dignity");save();chk();sx.win();
+
+ if(n==6)return ending();
+
+ ovl(`<h2>Stage ${n} complete</h2><p><b>${DS[d][0]}:</b> ${DS[d][2]}</p><button class="big" onclick="init(${n+1})">Next stage</button><button onclick="location.hash='journey'">Return to journey</button>`)}
+
+function fail(m){GM.run=0;ovl(`<h2>Try again</h2><p>${m}</p><button class="big" onclick="init(${GM.st})">Retry stage</button>`)}
+
+function gpause(){if(!GM.st)return;if(GM.run){GM.run=0;GM.paused=1;ovl(`<h2>Paused</h2><button class="big" onclick="hov();GM.paused=0;GM.run=1">Resume</button><button onclick="init(${GM.st})">Restart stage</button><button onclick="location.hash='journey'">Return to journey</button>`)}}
+
+function msg(t){GM.msg=t;GM.mt=200}
+
+function tx(s,x,y,c){g.fillStyle=c||"#fff";g.font="7px monospace";g.textAlign="left";g.fillText(s,x,y)}
+
+function shade(a,c){g.globalAlpha=a;R(0,0,320,200,c);g.globalAlpha=1}
+
+function sea_(ox,oy){for(let y=0;y<200;y+=4)R(0,y,320,4,(((y+oy)>>2)+(T/30|0))&1?"#2a7f8e":"#2f8b9a");for(let i=0;i<30;i++)R(((i*83-ox)%340+340)%340-10,((i*47-oy)%210+210)%210,6,1,"#9fe0e6")}
+
+function bars(l){$("#gb").innerHTML=l.map(x=>`<div class="bar">${x[0]}<i style="width:${cl(x[1])}%;background:${x[1]<25?"#e8765a":"#7bd88f"}"></i></div>`).join("")}
+
+function press(k,d){K[k]=d;if(!d||!GM.run)return;if(k==" "||k=="a"&&GM.st!=5){if(GM.st==4)strike()}if(GM.st==3)a3(k);if(GM.st==5){const i=["arrowleft","arrowright","arrowup","arrowdown"].indexOf(k),j=["a","d","w","s"].indexOf(k);defend(i>=0?i:j)}}
+
+addEventListener("keydown",e=>{audio();const k=e.key==" "?" ":e.key.toLowerCase();if(location.hash=="#sea"){if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();if(k=="escape")return gpause();if(e.repeat){K[k]=1;return}press(k,1)}else K[k]=1});
+
+addEventListener("keyup",e=>K[e.key==" "?" ":e.key.toLowerCase()]=0);
+
+function sail(sp){const ax=(K.arrowright||K.d?1:0)-(K.arrowleft||K.a?1:0),ay=(K.arrowdown||K.s?1:0)-(K.arrowup||K.w?1:0);GM.vx=(GM.vx+ax*.07)*.975;GM.vy=(GM.vy+ay*.07)*.975;const m=Math.hypot(GM.vx,GM.vy);if(m>sp){GM.vx*=sp/m;GM.vy*=sp/m}GM.bx=cl(GM.bx+GM.vx,10,790);GM.by=cl(GM.by+GM.vy,10,590);if(ax)GM.face=ax;if(m>.3&&T%12==0)sx.splash();return Math.hypot(GM.bx-GM.gx,GM.by-GM.gy)}
+
+function rsail(dist){const cx=cl(GM.bx-160,0,480),cy=cl(GM.by-100,0,400);sea_(cx,cy);const x0=GM.st==1?-cx:GM.gx-cx-55,y0=470-cy;R(-cx,470-cy,120,130,"#dcc08a");R(-cx+20,470-cy+10,26,16,"#b98a5a");R(-cx+16,470-cy+4,34,8,"#8a6a3a");palm(-cx+84,470-cy+4);
+
+ if(GM.st==1)for(let i=0;i<5;i++){const a=T/25+i*1.3;R(GM.gx-cx+Math.cos(a)*20,GM.gy-cy+Math.sin(a)*12-6,4,1,"#fff");R(GM.gx-cx+Math.cos(a)*20+4,GM.gy-cy+Math.sin(a)*12-7,3,1,"#fff")}
+
+ boat(GM.bx-cx-17,GM.by-cy-4+Math.sin(T/20)*1.5);if(GM.st==6)skel(GM.bx-cx+30,GM.by-cy+14);
+
+ const a=Math.atan2(GM.gy-GM.by,GM.gx-GM.bx);for(let i=1;i<=3;i++)R(GM.bx-cx+Math.cos(a)*(26+i*5),GM.by-cy+Math.sin(a)*(26+i*5)-4,3,3,"#ffd36b");
+
+ tx((GM.st==1?"To the fish: ":"To the shore: ")+(dist|0)+"m",100,194,"#fff");if(GM.st==6)shade(.5*Math.min(1,dist/760),"#0a0a30")}
+
+function strike(){if(GM.hit)return;const m=(Math.sin(T/22)+1)/2;if(m>.42&&m<.58){GM.hit=1;GM.run=0;sx.win();msg("The harpoon strikes true!");setTimeout(()=>done(4),1600)}else{GM.att--;V.sta=cl(V.sta-12);sx.hit();msg("Missed! The marlin thrashes.");if(GM.att<=0){GM.att=3;msg("The marlin dives, then circles again.")}}}
+
+function a3(k){if(GM.st!=3||!GM.run||GM.cd>0)return;let o=1;if(k=="r"){V.sta=cl(V.sta+22);V.line-=5;msg("He rests, bracing the line across his shoulders.")}else if(k=="e"&&GM.eat>0){GM.eat--;V.food=cl(V.food+40);V.sta=cl(V.sta+8);msg("He eats raw fish for strength. ("+GM.eat+" left)")}else if(k=="d"&&GM.drink>0){GM.drink--;V.wat=cl(V.wat+40);msg("He drinks a little water. ("+GM.drink+" left)")}else if(k=="l"){V.line=cl(V.line+25);V.sta-=5;msg("He shifts the line and eases the strain.")}else o=0;if(o){GM.cd=1.3;sx.pick()}}
+
+function defend(d){const s=GM.sk;if(d<0||!s||s.p<.5||d!=s.d)return;const w=GM.wp.find(x=>x[1]>0);if(!w){msg("No weapons left!");return}w[1]--;GM.flesh=Math.max(0,GM.flesh-6);sx.hit();msg("Fended off with the "+w[0]+"."+(w[1]?"":" It is lost."));GM.sk=null;GM.gap=80}
+
+function upd(){const st=GM.st;if(GM.mt>0)GM.mt--;
+
+ if(st==1){if(sail(1.5)<26)done(1)}
+
+ if(st==6){if(sail(1)<26){ending()}}
+
+ if(st==2){const pull=K[" "]||K.a;GM.tens=cl(GM.tens+(pull?.8:-1)+(GM.surge>0?1.1:0),0,110);if(GM.surge>0)GM.surge-=1/60;GM.ns-=1/60;GM.warn=GM.ns<.7&&GM.ns>0;if(GM.ns<=0){GM.surge=1.4;GM.ns=3+Math.random()*2;sx.warn()}
+
+  if(pull){if(T%8==0)sx.reel();V.sta-=.02;if(GM.tens>30&&GM.tens<80)GM.tired+=.11}
+
+  if(GM.tens>85)V.line-=.35;if(V.line<=0)return fail("The line snapped! Santiago ties it again and tries once more.");if(GM.tired>=100)done(2)}
+
+ if(st==3){const dt=1/60;GM.hr+=48/70*dt;GM.cd=Math.max(0,GM.cd-dt);const lo=V.food<=0||V.wat<=0?2:1;V.sta-=1.5*dt*lo;V.food-=1.2*dt;V.wat-=1.2*dt;V.line-=1.3*dt;V.food=Math.max(0,V.food);V.wat=Math.max(0,V.wat);
+
+  if(V.line<=0)return fail("The line slipped away from his weary hands. Try again.");if(V.sta<=0){V.sta=25;V.line-=15;GM.hr+=2;msg("Cramps and exhaustion cost him precious hours.")}
+
+  if(T%540==0)msg(["I wish the boy were here.","Fish, I love and respect you.","Be calm and strong, old man.","My hand will uncramp."][Math.random()*4|0]);if(GM.hr>=48)done(3)}
+
+ if(st==5){GM.flash=Math.max(0,GM.flash-1);if(GM.over)return;if(!GM.sk){if(--GM.gap<=0){if(GM.left<=0){GM.over=1;GM.flesh=0;msg("Only the skeleton remains.");setTimeout(()=>done(5),1800);return}GM.sk={d:Math.random()*4|0,p:0};GM.left--}}else{GM.sk.p+=.0075;if(GM.sk.p>=1){GM.flesh=Math.max(0,GM.flesh-16);GM.flash=14;sx.thump();msg("A shark tears at the marlin!");GM.sk=null;GM.gap=70}}}}
+
+function render(){const st=GM.st;
+
+ if(st==1||st==6){const d=Math.hypot(GM.bx-GM.gx,GM.by-GM.gy);rsail(d);bars([]);return}
+
+ if(st==2){sea_(T*.2,T*.1);const mx=235+Math.sin(T/50)*30+(GM.surge>0?Math.sin(T)*3:0),my=135+Math.sin(T/37)*18;g.globalAlpha=.75;marlin(mx,my,-1);g.globalAlpha=1;
+
+  for(let i=0;i<=24;i++){const t=i/24;R(148+(mx-148)*t,94+(my-94)*t+(1-GM.tens/110)*8*Math.sin(Math.PI*t),2,1,GM.tens>85?"#ff6a5a":"#f3e2b3")}
+
+  boat(126,92+Math.sin(T/25)*1.5);R(292,30,14,110,"#0008");R(292,140-80,14,50,"#4caf50");R(288,139-GM.tens,22,3,"#e8765a");tx("TENSION",262,24);R(20,182,200,6,"#0008");R(20,182,GM.tired*2,6,"#ffd36b");tx("Marlin tiring",20,178);
+
+  if(GM.warn)tx("THE MARLIN SURGES! EASE OFF!",70,60,"#ff9a8a");bars([["Stamina",V.sta],["Line",V.line]])}
+
+ if(st==3){const clock=(12+GM.hr)%24,night=(1+Math.cos(clock/24*6.283))/2;sea_(T*.3,T*.1);g.globalAlpha=.6;marlin(250+Math.sin(T/60)*20,125,-1);g.globalAlpha=1;for(let i=0;i<=20;i++)R(150+i*5,96+i*1.5,2,1,"#f3e2b3");boat(126,92+Math.sin(T/25)*2);
+
+  if(GM.hr>30&&GM.hr<37){g.globalAlpha=.5;for(let i=0;i<40;i++)R((i*37+T*4)%320,(i*53+T*7)%200,1,4,"#cfeefc");g.globalAlpha=1}
+
+  shade(.62*night,"#0a0a30");if(clock>17&&clock<20.5)shade(.18,"#e8765a");tx("Day "+(1+(((12+GM.hr)/24)|0))+", "+(clock|0)+":00",230,12);bars([["Stamina",V.sta],["Food",V.food],["Water",V.wat],["Line",V.line],["Time at sea",GM.hr/48*100]])}
+
+ if(st==4){sea_(T*.1,0);const a=T/45,mx=160+Math.cos(a)*75,my=100+Math.sin(a)*42;boat(143,92);if(GM.hit)mside(176,104,100);else{marlin(mx,my,Math.sin(a)>0?-1:1,1.4);R(60,170,200,8,"#0008");R(60+200*.42,170,200*.16,8,"#d94a3a");R(58+((Math.sin(T/22)+1)/2)*200,166,4,16,"#ffd36b");tx("SPACE: harpoon! Tries: "+GM.att,60,162)}bars([["Stamina",V.sta]])}
+
+ if(st==5){sea_(T*.15,0);shade(.25,"#0a0a30");boat(133,92);mside(176,104,GM.flesh);const s=GM.sk;if(s){const o=[[-10,104],[330,104],[150,-10],[150,210]][s.d],x=o[0]+(150-o[0])*s.p,y=o[1]+(104-o[1])*s.p;fin(x-6,y-4);if(s.p>=.5)tx(["<- LEFT","RIGHT ->","UP ^","DOWN v"][s.d],130,s.d==3?190:20,"#ffd36b")}
+
+  const w=GM.wp&&GM.wp.find(x=>x[1]>0);tx("Weapon: "+(w?w[0]+" ("+w[1]+")":"none"),20,194);if(GM.flash)shade(.3,"#c00");bars([["Marlin",GM.flesh],["Stamina",V.sta]])}
+
+ if(GM.mt>0){const s=GM.msg;g.fillStyle="#000a";g.fillRect(10,174,300,12);tx(s,14,183,"#fff1b8")}}
+
+function gframe(){const c=$("#gc");if(!c)return;if(GM.mode=="end"){return}if(!GM.st){scn(c,4,T);return}g=c.getContext("2d");if(GM.run)upd();render()}
+
+const EL=["Before daybreak, Santiago reaches the harbor. He carries his mast up to his shack and falls into a deep sleep.","At dawn the fishermen gather around his skiff. They measure the huge skeleton: eighteen feet from nose to tail. A tourist at the café mistakes it for a shark.","Manolin finds Santiago safe but hurt. He cries, then brings hot coffee.","Manolin promises that they will fish together again. There is still much he can learn from the old man.","Santiago sleeps once more, and dreams of the lions on the beaches of Africa."];
+
+function ending(){GM.run=0;GM.mode="end";GM.el=0;S.stg=Math.max(S.stg,6);gain("return");save();$("#ga").innerHTML="";bars([]);$("#go").innerHTML="<b>The ending</b>";hov();el()}
+
+function el(){const c=$("#gc");scn(c,GM.el==4?8:7,T);ANI=()=>scn($("#gc"),GM.el==4?8:7,T);const d=$("#gd");d.style.display="block";d.innerHTML=`<p>${EL[GM.el]}</p><button onclick="elNext()">Continue</button>`}
+
+function elNext(){GM.el++;if(GM.el<EL.length)return el();gain("lions");$("#gd").style.display="none";S.kp+=20;save();chk();ANI=()=>scn($("#gc"),8,T);ovl(`<h2>Beyond the Shore</h2><p>You completed the Sea Adventure. Journal entries: ${S.got.length}/${Object.keys(DS).length}. Knowledge points: ${S.kp}. Achievements: ${S.ach.length}/9.</p><button class="big" onclick="location.hash='journal'">Open My Journal</button><button onclick="location.hash='journey'">Return to journey</button>`)}
+
+
+
+/* ===== Loop ===== */
+
+(function loop(){T++;if(ANI)ANI(T);requestAnimationFrame(loop)})();
+
+route();
+
+
+/* Allow normal vertical mouse-wheel / two-finger trackpad scrolling on the page. */
+window.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        return;
+    }
+}, { passive: true });
+
+</script></body></html>
